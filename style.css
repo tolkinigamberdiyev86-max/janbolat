@@ -152,17 +152,26 @@ h2 { font-size: clamp(30px, 4vw, 48px); }
   padding: 140px 5% 36px;
   background: linear-gradient(135deg, #a80f1f, #5e0610);
 }
-.video, .shade { position: absolute; inset: 0; width: 100%; height: 100%; }
-.video { overflow: hidden; pointer-events: none; }
-.video iframe, .video > div {
+.video, .shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.video {
+  overflow: hidden;
+  pointer-events: none;
+}
+.video iframe,
+.video > div {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%);
-  width: 100vw;
-  height: 56.25vw;
-  min-width: 177.78vh;
-  min-height: 100vh;
+  width: max(100%, 177.78vh);
+  height: max(100%, 56.25vw);
+  min-width: 100%;
+  min-height: 100%;
+  transform: translate(-50%, -50%) scale(1.08);
   border: 0;
 }
 .shade { background: linear-gradient(90deg, rgba(35, 2, 7, 0.88) 0%, rgba(35, 2, 7, 0.52) 55%, rgba(20, 4, 12, 0.78) 100%); }
@@ -329,4 +338,3 @@ audio { width: 100%; margin-top: 16px; }
   .duo-card, .duo-card.duo-wide { width: 100%; height: 210px; }
   .hero-tree { width: 100%; height: 240px; }
 }
-
