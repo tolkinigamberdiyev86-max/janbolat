@@ -1,11 +1,8 @@
 "use strict";
-(() => {
 const $ = id => document.getElementById(id);
 const all = s => document.querySelectorAll(s);
-const on = (el, ev, fn, o) => el && el.addEventListener(ev, fn, o);
 
-/* Yuklanish oynasi va xabarlar */
-setTimeout(() => $("loader")?.classList.add("hidden"), 900);
+setTimeout(() => $("loader").classList.add("hidden"), 900);
 let toastTimer;
 function toast(text) {
   $("toast").textContent = text;
@@ -14,66 +11,44 @@ function toast(text) {
   toastTimer = setTimeout(() => $("toast").classList.remove("show"), 3000);
 }
 
-/* Menyu */
-const menu = $("menuButton"), nav = $("nav");
-function setMenu(open) {
-  nav.classList.toggle("open", open);
-  menu.textContent = open ? "✕" : "☰";
-}
-on(menu, "click", e => { e.stopPropagation(); setMenu(!nav.classList.contains("open")); });
-on(document, "click", e => { if (!nav.contains(e.target)) setMenu(false); });
-all("#nav a").forEach(a => on(a, "click", () => setMenu(false)));
-
-/* Aylantirish chizig‘i */
-function scrolled() {
-  const h = document.documentElement.scrollHeight - innerHeight;
-  $("scrollProgress").style.width = (h > 0 ? scrollY / h * 100 : 0) + "%";
-  $("header").classList.toggle("scrolled", scrollY > 30);
-}
-on(window, "scroll", scrolled, { passive: true });
-scrolled();
+/* Menyu va mavzu */
+$("menu").onclick = () => $("nav").classList.toggle("open");
+all("#nav a").forEach(a => a.onclick = () => $("nav").classList.remove("open"));
+$("theme").onclick = () => document.body.classList.toggle("dark-theme");
 
 /* Qor */
-for (let i = 0; i < (innerWidth < 600 ? 35 : 75); i++) {
+for (let i = 0; i < 60; i++) {
   const f = document.createElement("span");
-  f.className = "snowflake";
   f.textContent = i % 2 ? "❄" : "•";
   f.style.cssText = `left:${Math.random() * 100}%;font-size:${7 + Math.random() * 12}px;animation-duration:${9 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
-  f.style.setProperty("--drift", `${Math.random() * 120 - 60}px`);
-  $("snowLayer").appendChild(f);
+  $("snow").appendChild(f);
 }
-on($("snowButton"), "click", () => {
-  const off = $("snowLayer").style.display !== "none";
-  $("snowLayer").style.display = off ? "none" : "block";
-  $("snowButton").textContent = off ? "Qorni qayta yoqish ❄" : "Qorni to‘xtatish ✨";
-});
+$("snowButton").onclick = () => {
+  const off = $("snow").style.display !== "none";
+  $("snow").style.display = off ? "none" : "block";
+  $("snowButton").textContent = off ? "Qorni yoqish ❄" : "Qorni to‘xtatish ✨";
+};
 
-/* Paydo bo‘lish effekti */
-if ("IntersectionObserver" in window) {
-  const io = new IntersectionObserver(list => list.forEach(x => {
-    if (x.isIntersecting) x.target.classList.add("visible");
-  }), { threshold: 0.1 });
-  all(".reveal").forEach(el => io.observe(el));
-} else all(".reveal").forEach(el => el.classList.add("visible"));
-
-/* Hisoblagich va dunyo soatlari */
+/* Hisoblagich va soatlar */
 function tick() {
   const d = Math.max(0, new Date("2027-01-01T00:00:00+05:00") - Date.now());
   const parts = { days: d / 864e5, hours: d / 36e5 % 24, minutes: d / 6e4 % 60, seconds: d / 1e3 % 60 };
   for (const id in parts) $(id).textContent = String(Math.floor(parts[id])).padStart(2, "0");
   if (!d) $("countdownMessage").textContent = "Yangi yil muborak! 🎉";
-  all("[data-timezone]").forEach(c => c.textContent =
-    new Date().toLocaleTimeString("en-GB", { timeZone: c.dataset.timezone }));
+  all("[data-zone]").forEach(c => c.textContent = new Date().toLocaleTimeString("en-GB", { timeZone: c.dataset.zone }));
 }
 tick();
 setInterval(tick, 1000);
 
-/* Mavzu va sovg‘alar */
-on($("themeButton"), "click", () => {
-  const dark = document.body.classList.toggle("dark-theme");
-  $("themeButton").textContent = dark ? "☀" : "◐";
+/* Sovg‘alar va galereya */
+all(".gift").forEach(g => g.onclick = () => toast(g.dataset.gift));
+all(".photo").forEach(img => img.onclick = () => {
+  const box = document.createElement("div");
+  box.style.cssText = "position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:rgba(0,0,0,.9)";
+  box.innerHTML = `<img src="${img.src}" style="max-width:95%;max-height:90vh">`;
+  box.onclick = () => box.remove();
+  document.body.appendChild(box);
 });
-all(".gift-card").forEach(g => on(g, "click", () => toast(g.dataset.gift)));
 
 /* Tilaklar */
 let wishes = [];
@@ -82,21 +57,20 @@ function showWishes() {
   $("wishList").innerHTML = "";
   wishes.slice(-12).reverse().forEach(w => {
     const d = document.createElement("div");
-    d.className = "wish-item";
+    d.className = "item";
     d.textContent = "❄ " + w;
     $("wishList").appendChild(d);
   });
 }
 showWishes();
-on($("wishButton"), "click", () => {
+$("wishButton").onclick = () => {
   const text = $("wishInput").value.trim();
-  if (text.length < 3) { $("wishMessage").textContent = "Tilagingizni yozing."; return; }
+  if (text.length < 3) return toast("Tilagingizni yozing.");
   wishes = [...wishes, text].slice(-50);
   try { localStorage.setItem("ice-magic-wishes", JSON.stringify(wishes)); } catch {}
   $("wishInput").value = "";
-  $("wishMessage").textContent = "Tilagingiz qo‘shildi! ✨";
   showWishes();
-});
+};
 
 /* Viktorina */
 const quiz = [
@@ -104,171 +78,125 @@ const quiz = [
   ["Qishda osmondan nima yog‘adi?", ["Gul", "Qor", "Barg"], 1],
   ["Archa nima bilan bezatiladi?", ["Idishlar", "Kitoblar", "O‘yinchoqlar"], 2]
 ];
-let q = 0, score = 0;
+let q = 0, score = 0, answered = false;
 function showQuiz() {
   const [question, answers, right] = quiz[q];
-  $("quizNumber").textContent = `${q + 1}-savol / ${quiz.length}`;
-  $("quizQuestion").textContent = question;
-  $("quizResult").textContent = "";
-  $("quizNext").textContent = "Keyingi savol";
-  $("quizNext").disabled = true;
-  $("quizOptions").innerHTML = "";
+  answered = false;
+  $("question").textContent = question;
+  $("next").textContent = "Keyingi savol";
+  $("next").disabled = true;
+  $("options").innerHTML = "";
   answers.forEach((a, i) => {
     const b = document.createElement("button");
-    b.className = "quiz-option";
+    b.className = "item";
     b.textContent = a;
     b.onclick = () => {
-      if (!$("quizNext").disabled) return;
+      if (answered) return;
+      answered = true;
       if (i === right) score++;
       b.classList.add(i === right ? "correct" : "wrong");
-      $("quizResult").textContent = i === right ? "To‘g‘ri! ✨" : "To‘g‘ri javob: " + answers[right];
-      $("quizNext").disabled = false;
+      $("options").children[right].classList.add("correct");
+      $("next").disabled = false;
     };
-    $("quizOptions").appendChild(b);
+    $("options").appendChild(b);
   });
 }
-on($("quizNext"), "click", () => {
-  if (q === quiz.length) { q = 0; score = 0; showQuiz(); return; }
-  if (++q < quiz.length) { showQuiz(); return; }
-  $("quizQuestion").textContent = `Natija: ${score} / ${quiz.length}`;
-  $("quizNumber").textContent = "YAKUN";
-  $("quizOptions").innerHTML = $("quizResult").textContent = "";
-  $("quizNext").textContent = "Qayta boshlash";
-});
+$("next").onclick = () => {
+  if (q === quiz.length) { q = 0; score = 0; return showQuiz(); }
+  if (++q < quiz.length) return showQuiz();
+  $("question").textContent = `Natija: ${score} / ${quiz.length}`;
+  $("options").innerHTML = "";
+  $("next").textContent = "Qayta boshlash";
+};
 showQuiz();
 
-/* Galereya */
-all(".gallery-item").forEach(img => on(img, "click", () => {
-  const box = document.createElement("div");
-  box.style.cssText = "position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:rgba(5,25,40,.92)";
-  box.innerHTML = `<img src="${img.src}" style="max-width:95%;max-height:90vh">`;
-  box.onclick = () => box.remove();
-  document.body.appendChild(box);
-}));
-
-/* Musiqa */
-const player = $("newYearAudio"), card = document.querySelector(".music-card");
-const tune = document.createElement("button");
-tune.className = "primary-button";
-tune.textContent = "▶ Bayram kuyini chalish";
-card.insertBefore(tune, card.querySelector(".file-button"));
-let audio, loop;
+/* Musiqa va video ovozi */
+let audio, loop, videoSound = false;
+function video(func, args = []) {
+  $("video").contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+}
+function setVideoSound(value) {
+  videoSound = value;
+  video(value ? "unMute" : "mute");
+  if (value) { video("setVolume", [80]); video("playVideo"); }
+  $("sound").textContent = value ? "🔊 Ovozni o‘chirish" : "🔇 Ovozni yoqish";
+}
 function stopTune() {
   clearTimeout(loop);
   audio?.close();
   audio = null;
-  tune.textContent = "▶ Bayram kuyini chalish";
+  $("tune").textContent = "▶ Bayram kuyini chalish";
 }
-function playTune() {
+function playNotes() {
   const N = { C: 523, D: 587, E: 659, F: 698, G: 784 };
   let t = audio.currentTime + 0.1;
-  "E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2"
-    .split(" ").forEach(note => {
-      const o = audio.createOscillator(), v = audio.createGain(), len = note.slice(1) * 0.28;
-      o.type = "triangle";
-      o.frequency.value = N[note[0]];
-      v.gain.setValueAtTime(0.2, t);
-      v.gain.exponentialRampToValueAtTime(0.001, t + len);
-      o.connect(v).connect(audio.destination);
-      o.start(t);
-      o.stop(t + len);
-      t += len;
-    });
-  loop = setTimeout(playTune, (t - audio.currentTime + 0.5) * 1000);
+  "E1 E1 E2 E1 E1 E2 E1 G1 C1.5 D.5 E4 F1 F1 F1.5 F.5 F1 E1 E1 E.5 E.5 E1 D1 D1 E1 D2 G2".split(" ").forEach(note => {
+    const o = audio.createOscillator(), v = audio.createGain(), len = note.slice(1) * 0.28;
+    o.type = "triangle";
+    o.frequency.value = N[note[0]];
+    v.gain.setValueAtTime(0.2, t);
+    v.gain.exponentialRampToValueAtTime(0.001, t + len);
+    o.connect(v).connect(audio.destination);
+    o.start(t);
+    o.stop(t + len);
+    t += len;
+  });
+  loop = setTimeout(playNotes, (t - audio.currentTime + 0.5) * 1000);
 }
-tune.onclick = () => {
-  if (audio) return stopTune();
-  player.pause();
-  muteVideo();
+function startTune() {
+  if (audio) return;
+  $("player").pause();
+  setVideoSound(false);
   audio = new (window.AudioContext || window.webkitAudioContext)();
   audio.resume();
-  playTune();
-  tune.textContent = "■ Kuyni to‘xtatish";
+  playNotes();
+  $("tune").textContent = "■ Kuyni to‘xtatish";
+}
+$("tune").onclick = () => audio ? stopTune() : startTune();
+$("sound").onclick = () => {
+  if (!videoSound) { stopTune(); $("player").pause(); }
+  setVideoSound(!videoSound);
 };
-on(player, "play", () => { stopTune(); muteVideo(); });
-on($("audioFileInput"), "change", e => {
+$("player").onplay = () => { stopTune(); setVideoSound(false); };
+$("file").onchange = e => {
   const file = e.target.files[0];
   if (!file) return;
-  stopTune();
-  player.src = URL.createObjectURL(file);
-  $("audioFileName").textContent = "Tanlandi: " + file.name;
-  player.play().catch(() => {});
+  $("player").src = URL.createObjectURL(file);
+  $("fileName").textContent = "Tanlandi: " + file.name;
+  $("player").play().catch(() => {});
+};
+document.addEventListener("click", e => {
+  if (!e.target.closest("#music, #sound")) startTune();
+}, { once: true });
+
+/* Qorbobo va Qorqiz: chizilgan rasmlar */
+const face = `<circle cx="50" cy="42" r="17" fill="#ffd9bd"/><circle cx="44" cy="40" r="2.2" fill="#24324a"/><circle cx="56" cy="40" r="2.2" fill="#24324a"/><circle cx="39" cy="47" r="3.5" fill="#ff9a9a"/><circle cx="61" cy="47" r="3.5" fill="#ff9a9a"/>`;
+const people = {
+  qorbobo: `<rect x="84" y="30" width="5" height="96" rx="2" fill="#b8860b"/><circle cx="86.5" cy="26" r="8" fill="#bfefff"/>
+    <path d="M27 62Q50 52 73 62L84 122H16Z" fill="#c4121f"/><path d="M14 118H86V127H14ZM45 66H55V122H45Z" fill="#fff"/>${face}
+    <path d="M32 47Q50 56 68 47Q72 76 50 94Q28 76 32 47Z" fill="#fff"/><path d="M30 32Q33 4 55 7Q70 10 71 32Z" fill="#c4121f"/>
+    <rect x="28" y="28" width="45" height="9" rx="4.5" fill="#fff"/><circle cx="80" cy="76" r="7" fill="#1d7a4c"/>`,
+  qorqiz: `<path d="M30 34Q24 70 30 96L40 92L38 45M70 34Q76 70 70 96L60 92L62 45" fill="#f3c34f"/>
+    <path d="M33 60Q50 54 67 60L86 122H14Z" fill="#4aaee8"/><path d="M12 118H88V127H12ZM46 62H54L58 122H42Z" fill="#fff"/>${face}
+    <path d="M43 50Q50 56 57 50" fill="none" stroke="#c4455a" stroke-width="2"/><path d="M32 40Q34 22 50 23Q66 22 68 40Q58 28 50 31Q40 29 32 40" fill="#f3c34f"/>
+    <path d="M30 27L33 8L42 18L50 3L58 18L67 8L70 27Q50 20 30 27" fill="#bfefff" stroke="#fff"/>`
+};
+all("[data-person]").forEach(el => el.innerHTML =
+  `<svg viewBox="0 0 100 130" width="100%" height="100%">${people[el.dataset.person]}</svg>`);
+
+/* O‘z rasmlaringiz: qorbobo.png va qorqiz.png bo‘lsa, shular chiqadi */
+["qorbobo", "qorqiz"].forEach(name => {
+  const img = new Image();
+  img.onload = () => all(`[data-person="${name}"]`).forEach(box => {
+    const copy = img.cloneNode();
+    copy.style.cssText = "width:100%;height:100%;object-fit:contain";
+    box.replaceChildren(copy);
+  });
+  img.src = name + ".png";
 });
 
-/* Video fon, ovoz tugmasi, Qorbobo va Qorqiz */
-let muteVideo = () => {};
-function videoFon() {
-  const VIDEO_ID = "pH7U1jtAg64";
-  const TOLDIRISH = true; // false bo‘lsa, video kesilmasdan o‘rtada ko‘rinadi
-  const hero = document.querySelector(".hero");
-
-  const style = document.createElement("style");
-  style.textContent = `
-    .hero{padding-top:180px}
-    .hero-video,.hero-shade{position:absolute;inset:0;width:100%;height:100%}
-    .hero-video{overflow:hidden;container-type:size;pointer-events:none}
-    .hero-video iframe{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:0}
-    .hero-shade{background:linear-gradient(90deg,rgba(90,5,15,.8),rgba(90,5,15,.3))}
-    .hero-decoration{z-index:2}
-    .sound-button{position:absolute;z-index:3;right:20px;bottom:55px}
-    .greeting{position:absolute;z-index:2;left:48%;bottom:70px;text-align:center}
-    .greeting p{padding:10px 18px;border-radius:18px;background:#fff8ea;color:#8c0d1a;font-weight:800}
-    .greeting span{display:inline-block;font-size:90px;animation:hello 1.6s ease-in-out infinite}
-    .greeting span+span{animation-delay:.8s}
-    @keyframes hello{50%{transform:translateY(-12px) rotate(5deg)}}
-    @media(max-width:850px){.greeting,.sound-button{position:relative;left:0;right:0;bottom:0;margin-top:25px}}
-  `;
-  document.head.appendChild(style);
-
-  const video = document.createElement("div");
-  video.className = "hero-video";
-  const frame = document.createElement("iframe");
-  frame.src = `https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&mute=1&loop=1&playlist=${VIDEO_ID}&controls=0&playsinline=1&rel=0&enablejsapi=1`;
-  frame.allow = "autoplay; encrypted-media";
-  frame.referrerPolicy = "strict-origin-when-cross-origin";
-  frame.title = "Yangi yil videosi";
-  frame.style.width = TOLDIRISH ? "max(100cqw, 56.25cqh)" : "56.25cqh";
-  frame.style.height = TOLDIRISH ? "max(100cqh, 177.78cqw)" : "100cqh";
-  video.appendChild(frame);
-
-  const shade = document.createElement("div");
-  shade.className = "hero-shade";
-  hero.prepend(video, shade);
-
-  const greeting = document.createElement("div");
-  greeting.className = "greeting";
-  greeting.innerHTML = "<p>Yangi yil muborak! 🎉</p><span title='Qorbobo'>🎅</span><span title='Qorqiz'>👸</span>";
-  hero.appendChild(greeting);
-
-  const button = document.createElement("button");
-  button.className = "control-button sound-button";
-  hero.appendChild(button);
-  const send = (func, args = []) =>
-    frame.contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
-  let sound = false;
-  const label = () => button.textContent = sound ? "🔊 Ovozni o‘chirish" : "🔇 Ovozni yoqish";
-  label();
-  muteVideo = () => {
-    if (!sound) return;
-    sound = false;
-    send("mute");
-    label();
-  };
-  button.onclick = () => {
-    if (sound) return muteVideo();
-    stopTune();
-    player.pause();
-    sound = true;
-    send("unMute");
-    send("setVolume", [80]);
-    send("playVideo");
-    label();
-  };
-}
-videoFon();
-
 /* 3D archalar */
-async function tree3d() {
+async function trees() {
   const T = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
   const scene = new T.Scene(), tree = new T.Group();
   const sun = new T.DirectionalLight(0xffffff, 2);
@@ -311,25 +239,25 @@ async function tree3d() {
     add(new T.BoxGeometry(0.4, 0.4, 0.4), colors[i % 3], Math.cos(i) * 2, 0.2, Math.sin(i) * 2);
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
-  function view(canvas, box, zoom) {
+  function view(canvas, zoom) {
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     const camera = new T.PerspectiveCamera(40, 1, 0.1, 100);
     const s = { angle: 0, height: 3.8, dist: 11, drag: null, width: 0, tall: 0 };
-    on(canvas, "pointerdown", e => { s.drag = e; canvas.setPointerCapture(e.pointerId); });
-    on(canvas, "pointermove", e => {
-      if (!s.drag || e.pointerId !== s.drag.pointerId) return;
+    canvas.onpointerdown = e => { s.drag = e; canvas.setPointerCapture(e.pointerId); };
+    canvas.onpointermove = e => {
+      if (!s.drag) return;
       s.angle += (e.clientX - s.drag.clientX) * 0.01;
       s.height = clamp(s.height + (e.clientY - s.drag.clientY) * 0.03, 2, 9);
       s.drag = e;
-    });
-    ["pointerup", "pointercancel"].forEach(n => on(canvas, n, () => s.drag = null));
-    if (zoom) on(canvas, "wheel", e => {
+    };
+    canvas.onpointerup = canvas.onpointercancel = () => s.drag = null;
+    if (zoom) canvas.addEventListener("wheel", e => {
       e.preventDefault();
       s.dist = clamp(s.dist + e.deltaY * 0.008, 6, 18);
     }, { passive: false });
     s.draw = () => {
-      const w = box.clientWidth, h = box.clientHeight;
+      const w = canvas.clientWidth, h = canvas.clientHeight;
       if (w !== s.width || h !== s.tall) {
         s.width = w; s.tall = h;
         renderer.setSize(w, h, false);
@@ -344,43 +272,29 @@ async function tree3d() {
     return s;
   }
 
-  const heroBox = document.querySelector(".hero-decoration");
-  const heroCanvas = document.createElement("canvas");
-  heroCanvas.style.cssText = "position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab";
-  heroBox.querySelector(".hero-tree").remove();
-  heroBox.appendChild(heroCanvas);
-  const hero = view(heroCanvas, heroBox, false);
-
-  const stage = $("treeStage");
-  const main = view($("tree3DCanvas"), stage, true);
-  $("treeFallback").style.display = "none";
+  const hero = view($("heroTree"), false), main = view($("mainTree"), true);
   let spin = true, lights = true;
-  const spinText = () => $("treeRotateButton").textContent = spin ? "Ⅱ Aylanishni to‘xtatish" : "▶ Aylantirish";
-  const lightText = () => $("treeLightsButton").textContent = lights ? "✧ Chiroqlarni o‘chirish" : "✦ Chiroqlarni yoqish";
-  on($("treeRotateButton"), "click", () => { spin = !spin; spinText(); });
-  on($("treeLightsButton"), "click", () => { lights = !lights; lightText(); });
-  on($("treeResetButton"), "click", () => {
+  const labels = () => {
+    $("spin").textContent = spin ? "Ⅱ Aylanishni to‘xtatish" : "▶ Aylantirish";
+    $("lights").textContent = lights ? "✧ Chiroqlarni o‘chirish" : "✦ Chiroqlarni yoqish";
+  };
+  $("spin").onclick = () => { spin = !spin; labels(); };
+  $("lights").onclick = () => { lights = !lights; labels(); };
+  $("reset").onclick = () => {
     Object.assign(main, { angle: 0, height: 3.8, dist: 11 });
     spin = lights = true;
-    spinText(); lightText();
-  });
-  on($("treeFullscreenButton"), "click", () => {
-    if (document.fullscreenElement) document.exitFullscreen();
-    else stage.requestFullscreen?.();
-  });
+    labels();
+  };
+  $("full").onclick = () => document.fullscreenElement ? document.exitFullscreen() : $("stage").requestFullscreen?.();
 
   function frame(time) {
     requestAnimationFrame(frame);
     lamp.emissiveIntensity = lights ? 1.5 + Math.sin(time / 300) : 0;
     if (!hero.drag) hero.angle += 0.008;
-    if (spin && !main.drag) main.angle += $("treeSpeed").value / 4000;
+    if (spin && !main.drag) main.angle += $("speed").value / 4000;
     hero.draw();
     main.draw();
   }
   requestAnimationFrame(frame);
 }
-tree3d().catch(e => {
-  console.error(e);
-  $("treeMessage").textContent = "3D archa yuklanmadi. Internetni tekshiring.";
-});
-})();
+trees().catch(() => $("treeMessage").textContent = "3D archa yuklanmadi. Internetni tekshiring.");
