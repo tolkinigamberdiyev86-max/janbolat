@@ -4,34 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Yangi yil — Muzli mo‘jizalar olami</title>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <div class="loader" id="loader">❄<br>Sehrli olam yuklanmoqda...</div>
 <div class="snow" id="snow"></div>
+<canvas class="fireworks-canvas" id="fireworksCanvas"></canvas>
 
 <header class="header">
   <a href="#home" class="logo">❄ YANGI YIL</a>
   <button class="menu-button" id="menu">☰</button>
   <nav class="nav" id="nav">
-    <a href="#home">Bosh sahifa</a><a href="#countdown">Hisoblagich</a><a href="#tree">Sehrli archa</a><a href="#gallery">Galereya</a><a href="#wishes">Tilaklar</a>
+    <a href="#home">Bosh sahifa</a>
+    <a href="#countdown">Hisoblagich</a>
+    <a href="#tree">Sehrli archa</a>
+    <a href="#gallery">Galereya</a>
+    <a href="#wishes">Tilaklar</a>
   </nav>
-  <button class="theme-button" id="theme">◐</button>
+  <div class="header-actions">
+    <button class="action-chip" id="sound" type="button">🔇 Ovoz</button>
+    <button class="action-chip" id="videoToggle" type="button">⏸ Video</button>
+    <button class="action-chip gold" id="fireworksBtn" type="button">🎆 Salyut</button>
+    <button class="theme-button" id="theme" type="button" title="Mavzu">◐</button>
+  </div>
 </header>
 
 <section class="hero" id="home">
-  <div class="video"><iframe id="video" title="Yangi yil videosi" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/pH7U1jtAg64?autoplay=1&mute=1&loop=1&playlist=pH7U1jtAg64&controls=0&playsinline=1&rel=0&enablejsapi=1"></iframe></div>
+  <div class="video">
+    <div id="playerHost"></div>
+  </div>
   <div class="shade"></div>
+
   <div class="hero-content">
     <p class="eyebrow">✦ QISHNING ENG GO‘ZAL MO‘JIZASI ✦</p>
     <h1>Yangi yil<br><span>mo‘jizalariga</span><br>xush kelibsiz!</h1>
     <p class="hero-text">Oppoq qorlar, porloq chiroqlar va unutilmas lahzalar olamiga sayohat boshlanadi.</p>
-    <div class="hero-buttons"><a href="#tree" class="button gold">Sehrli archani ko‘rish</a><a href="#countdown" class="button">Bayramni kutish</a></div>
+    <div class="hero-buttons">
+      <a href="#tree" class="button gold">Sehrli archani ko‘rish</a>
+      <a href="#countdown" class="button">Bayramni kutish</a>
+    </div>
   </div>
-  <canvas class="hero-tree" id="heroTree"></canvas>
-  <div class="greeting"><p>Yangi yil muborak! 🎉</p><div data-person="qorbobo"></div><div data-person="qorqiz"></div></div>
-  <button class="button sound" id="sound">🔇 Ovozni yoqish</button>
+
+  <div class="hero-corner-pack">
+    <div class="duo-box">
+      <div class="duo-card duo-wide" data-person="qorbobo">
+        <span class="role-tag">Qorbobo va Qorqiz</span>
+      </div>
+    </div>
+    <canvas class="hero-tree" id="heroTree"></canvas>
+  </div>
 </section>
 
 <section class="section soft" id="countdown">
@@ -46,7 +68,10 @@
 </section>
 
 <section class="section tree-section" id="tree">
-  <div class="heading"><h2>360° sehrli archa</h2><p>Sichqoncha yoki barmog‘ingiz bilan aylantiring.</p></div>
+  <div class="heading">
+    <h2>360° sehrli archa</h2>
+    <p>Sichqoncha yoki barmog‘ingiz bilan aylantiring.</p>
+  </div>
   <div class="stage" id="stage"><canvas id="mainTree"></canvas></div>
   <div class="controls">
     <button class="button" id="spin">Ⅱ Aylanishni to‘xtatish</button>
@@ -59,12 +84,18 @@
 </section>
 
 <section class="section soft">
-  <div class="heading"><h2>Qorli mo‘jiza</h2><p>Qor parchalarining sokin raqsini tomosha qiling.</p></div>
+  <div class="heading">
+    <h2>Qorli mo‘jiza</h2>
+    <p>Qor parchalarining sokin raqsini tomosha qiling.</p>
+  </div>
   <p class="center"><button class="button gold" id="snowButton">Qorni to‘xtatish ✨</button></p>
 </section>
 
 <section class="section">
-  <div class="heading"><h2>Sirli sovg‘alar</h2><p>Birini tanlang va tilakni kashf eting.</p></div>
+  <div class="heading">
+    <h2>Sirli sovg‘alar</h2>
+    <p>Birini tanlang va tilakni kashf eting.</p>
+  </div>
   <div class="grid four">
     <button class="card gift" data-gift="Sizga cheksiz quvonch va baxt tilaymiz!">🎁</button>
     <button class="card gift" data-gift="Barcha ezgu orzularingiz amalga oshsin!">🎀</button>
@@ -74,7 +105,10 @@
 </section>
 
 <section class="section soft" id="gallery">
-  <div class="heading"><h2>Sehrli galereya</h2><p>Suratni bosib, kattalashtiring.</p></div>
+  <div class="heading">
+    <h2>Sehrli galereya</h2>
+    <p>Suratni bosib, kattalashtiring.</p>
+  </div>
   <div class="grid three">
     <img class="photo" src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=900" alt="Qorli daraxtlar">
     <img class="photo" src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=900" alt="Yangi yil archasi">
@@ -97,23 +131,36 @@
 <section class="section soft">
   <div class="card narrow" id="music">
     <h2>Bayram musiqasi</h2>
-    <p class="center"><button class="button gold" id="tune">▶ Bayram kuyini chalish</button>
-    <label class="button">Musiqa tanlash<input type="file" id="file" accept="audio/*" hidden></label></p>
+    <p class="center">
+      <button class="button gold" id="tune">▶ Bayram kuyini chalish</button>
+      <label class="button">Musiqa tanlash<input type="file" id="file" accept="audio/*" hidden></label>
+    </p>
     <p class="center" id="fileName">Hozircha fayl tanlanmagan.</p>
     <audio id="player" controls></audio>
   </div>
 </section>
 
 <section class="section">
-  <div class="card narrow"><h3>YANVAR 2027</h3><div class="calendar-day">01</div><p>Yangi sahifa, yangi orzular, yangi umidlar.</p></div>
+  <div class="card narrow">
+    <h3>YANVAR 2027</h3>
+    <div class="calendar-day">01</div>
+    <p>Yangi sahifa, yangi orzular, yangi umidlar.</p>
+  </div>
 </section>
 
 <section class="section soft person">
   <div class="portrait" data-person="qorbobo"></div>
-  <div><h2>Qorbobo</h2><p>Yaxshi niyatlar va quvonch ulashadigan bayram qahramoni.</p></div>
+  <div>
+    <h2>Qorbobo</h2>
+    <p>Yaxshi niyatlar va quvonch ulashadigan bayram qahramoni.</p>
+  </div>
 </section>
+
 <section class="section person">
-  <div><h2>Qorqiz</h2><p>Sehrli qish olamining nafis timsoli.</p></div>
+  <div>
+    <h2>Qorqiz</h2>
+    <p>Sehrli qish olamining nafis timsoli.</p>
+  </div>
   <div class="portrait" data-person="qorqiz"></div>
 </section>
 
@@ -150,9 +197,11 @@
   <p class="center">Har bir kuningiz quvonch va mehrga boy bo‘lsin.</p>
   <p class="center"><a href="#home" class="button gold">Bosh sahifaga qaytish ↑</a></p>
 </section>
+
 <footer class="footer">© 2027 | Barcha ezgu tilaklar siz bilan bo‘lsin.</footer>
 <div class="toast" id="toast"></div>
 
+<script src="https://www.youtube.com/iframe_api"></script>
 <script src="script.js"></script>
 </body>
 </html>
