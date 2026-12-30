@@ -2,7 +2,8 @@
 const $ = id => document.getElementById(id);
 const all = s => document.querySelectorAll(s);
 
-setTimeout(() => $("loader").classList.add("hidden"), 900);
+setTimeout(() => $("loader").classList.add("hidden"), 800);
+
 let toastTimer;
 function toast(text) {
   $("toast").textContent = text;
@@ -17,10 +18,10 @@ all("#nav a").forEach(a => a.onclick = () => $("nav").classList.remove("open"));
 $("theme").onclick = () => document.body.classList.toggle("dark-theme");
 
 /* Qor */
-for (let i = 0; i < 60; i++) {
+for (let i = 0; i < 65; i++) {
   const f = document.createElement("span");
-  f.textContent = i % 2 ? "❄" : "•";
-  f.style.cssText = `left:${Math.random() * 100}%;font-size:${7 + Math.random() * 12}px;animation-duration:${9 + Math.random() * 12}s;animation-delay:${-Math.random() * 20}s`;
+  f.textContent = i % 3 ? "•" : "❄";
+  f.style.cssText = `left:${Math.random() * 100}%;font-size:${7 + Math.random() * 13}px;animation-duration:${8 + Math.random() * 13}s;animation-delay:${-Math.random() * 20}s`;
   $("snow").appendChild(f);
 }
 $("snowButton").onclick = () => {
@@ -28,6 +29,61 @@ $("snowButton").onclick = () => {
   $("snow").style.display = off ? "none" : "block";
   $("snowButton").textContent = off ? "Qorni yoqish ❄" : "Qorni to‘xtatish ✨";
 };
+
+/* Salyut (Fireworks) */
+const fwCanvas = $("fireworksCanvas");
+const fwCtx = fwCanvas.getContext("2d");
+let particles = [];
+function resizeFw() {
+  fwCanvas.width = window.innerWidth;
+  fwCanvas.height = window.innerHeight;
+}
+resizeFw();
+window.addEventListener("resize", resizeFw);
+
+function launchFirework(x = Math.random() * fwCanvas.width * 0.8 + fwCanvas.width * 0.1, y = Math.random() * fwCanvas.height * 0.45 + 60) {
+  const palette = ["#ffd24a", "#ff4d6d", "#4cc9f0", "#72efdd", "#ffffff", "#ff9f1c"];
+  const color = palette[Math.floor(Math.random() * palette.length)];
+  for (let i = 0; i < 55; i++) {
+    const angle = (Math.PI * 2 * i) / 55 + Math.random() * 0.1;
+    const speed = 2 + Math.random() * 5.5;
+    particles.push({
+      x, y,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed,
+      alpha: 1,
+      decay: 0.014 + Math.random() * 0.015,
+      color
+    });
+  }
+}
+
+$("fireworksBtn").onclick = () => {
+  toast("Salyut boshlandi! 🎆");
+  for (let i = 0; i < 5; i++) {
+    setTimeout(() => launchFirework(), i * 260);
+  }
+};
+
+(function animFw() {
+  requestAnimationFrame(animFw);
+  fwCtx.clearRect(0, 0, fwCanvas.width, fwCanvas.height);
+  particles = particles.filter(p => p.alpha > 0.02);
+  for (const p of particles) {
+    p.x += p.vx;
+    p.y += p.vy;
+    p.vy += 0.07;
+    p.vx *= 0.985;
+    p.alpha -= p.decay;
+    fwCtx.save();
+    fwCtx.globalAlpha = p.alpha;
+    fwCtx.fillStyle = p.color;
+    fwCtx.beginPath();
+    fwCtx.arc(p.x, p.y, 2.6, 0, Math.PI * 2);
+    fwCtx.fill();
+    fwCtx.restore();
+  }
+})();
 
 /* Hisoblagich va soatlar */
 function tick() {
@@ -44,8 +100,8 @@ setInterval(tick, 1000);
 all(".gift").forEach(g => g.onclick = () => toast(g.dataset.gift));
 all(".photo").forEach(img => img.onclick = () => {
   const box = document.createElement("div");
-  box.style.cssText = "position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:rgba(0,0,0,.9)";
-  box.innerHTML = `<img src="${img.src}" style="max-width:95%;max-height:90vh">`;
+  box.style.cssText = "position:fixed;inset:0;z-index:5000;display:grid;place-items:center;background:rgba(0,0,0,.92);cursor:zoom-out;padding:20px";
+  box.innerHTML = `<img src="${img.src}" style="max-width:95%;max-height:90vh;border:2px solid #ffd24a;border-radius:14px">`;
   box.onclick = () => box.remove();
   document.body.appendChild(box);
 });
@@ -70,6 +126,7 @@ $("wishButton").onclick = () => {
   try { localStorage.setItem("ice-magic-wishes", JSON.stringify(wishes)); } catch {}
   $("wishInput").value = "";
   showWishes();
+  toast("Tilagingiz qo‘shildi! ✨");
 };
 
 /* Viktorina */
@@ -104,23 +161,53 @@ function showQuiz() {
 $("next").onclick = () => {
   if (q === quiz.length) { q = 0; score = 0; return showQuiz(); }
   if (++q < quiz.length) return showQuiz();
-  $("question").textContent = `Natija: ${score} / ${quiz.length}`;
+  $("question").textContent = `Natija: ${score} / ${quiz.length} 🎉`;
   $("options").innerHTML = "";
   $("next").textContent = "Qayta boshlash";
 };
 showQuiz();
 
-/* Musiqa va video ovozi */
-let audio, loop, videoSound = false;
-function video(func, args = []) {
-  $("video").contentWindow.postMessage(JSON.stringify({ event: "command", func, args }), "*");
+/* YouTube fon videosi: ovoz va pause/play */
+let ytPlayer = null, ytReady = false, isMuted = true, isVideoPlaying = true;
+window.onYouTubeIframeAPIReady = function () {
+  ytPlayer = new YT.Player("playerHost", {
+    videoId: "pH7U1jtAg64",
+    playerVars: {
+      autoplay: 1, mute: 1, loop: 1, playlist: "pH7U1jtAg64",
+      controls: 0, playsinline: 1, rel: 0
+    },
+    events: {
+      onReady: () => { ytReady = true; }
+    }
+  });
+};
+
+function syncTopButtons() {
+  $("sound").textContent = isMuted ? "🔇 Ovoz" : "🔊 Ovoz";
+  $("videoToggle").textContent = isVideoPlaying ? "⏸ Video" : "▶ Video";
 }
-function setVideoSound(value) {
-  videoSound = value;
-  video(value ? "unMute" : "mute");
-  if (value) { video("setVolume", [80]); video("playVideo"); }
-  $("sound").textContent = value ? "🔊 Ovozni o‘chirish" : "🔇 Ovozni yoqish";
-}
+syncTopButtons();
+
+$("sound").onclick = () => {
+  isMuted = !isMuted;
+  if (ytReady && ytPlayer) {
+    if (isMuted) ytPlayer.mute();
+    else { ytPlayer.unMute(); ytPlayer.setVolume(80); }
+  }
+  syncTopButtons();
+};
+
+$("videoToggle").onclick = () => {
+  isVideoPlaying = !isVideoPlaying;
+  if (ytReady && ytPlayer) {
+    if (isVideoPlaying) ytPlayer.playVideo();
+    else ytPlayer.pauseVideo();
+  }
+  syncTopButtons();
+};
+
+/* Mahalliy audio */
+let audio, loop;
 function stopTune() {
   clearTimeout(loop);
   audio?.close();
@@ -134,7 +221,7 @@ function playNotes() {
     const o = audio.createOscillator(), v = audio.createGain(), len = note.slice(1) * 0.28;
     o.type = "triangle";
     o.frequency.value = N[note[0]];
-    v.gain.setValueAtTime(0.2, t);
+    v.gain.setValueAtTime(0.18, t);
     v.gain.exponentialRampToValueAtTime(0.001, t + len);
     o.connect(v).connect(audio.destination);
     o.start(t);
@@ -143,21 +230,15 @@ function playNotes() {
   });
   loop = setTimeout(playNotes, (t - audio.currentTime + 0.5) * 1000);
 }
-function startTune() {
-  if (audio) return;
+$("tune").onclick = () => {
+  if (audio) return stopTune();
   $("player").pause();
-  setVideoSound(false);
   audio = new (window.AudioContext || window.webkitAudioContext)();
   audio.resume();
   playNotes();
   $("tune").textContent = "■ Kuyni to‘xtatish";
-}
-$("tune").onclick = () => audio ? stopTune() : startTune();
-$("sound").onclick = () => {
-  if (!videoSound) { stopTune(); $("player").pause(); }
-  setVideoSound(!videoSound);
 };
-$("player").onplay = () => { stopTune(); setVideoSound(false); };
+$("player").onplay = stopTune;
 $("file").onchange = e => {
   const file = e.target.files[0];
   if (!file) return;
@@ -165,90 +246,111 @@ $("file").onchange = e => {
   $("fileName").textContent = "Tanlandi: " + file.name;
   $("player").play().catch(() => {});
 };
-document.addEventListener("click", e => {
-  if (!e.target.closest("#music, #sound")) startTune();
-}, { once: true });
 
-/* Qorbobo va Qorqiz: chizilgan rasmlar */
-const face = `<circle cx="50" cy="42" r="17" fill="#ffd9bd"/><circle cx="44" cy="40" r="2.2" fill="#24324a"/><circle cx="56" cy="40" r="2.2" fill="#24324a"/><circle cx="39" cy="47" r="3.5" fill="#ff9a9a"/><circle cx="61" cy="47" r="3.5" fill="#ff9a9a"/>`;
-const people = {
-  qorbobo: `<rect x="84" y="30" width="5" height="96" rx="2" fill="#b8860b"/><circle cx="86.5" cy="26" r="8" fill="#bfefff"/>
-    <path d="M27 62Q50 52 73 62L84 122H16Z" fill="#c4121f"/><path d="M14 118H86V127H14ZM45 66H55V122H45Z" fill="#fff"/>${face}
-    <path d="M32 47Q50 56 68 47Q72 76 50 94Q28 76 32 47Z" fill="#fff"/><path d="M30 32Q33 4 55 7Q70 10 71 32Z" fill="#c4121f"/>
-    <rect x="28" y="28" width="45" height="9" rx="4.5" fill="#fff"/><circle cx="80" cy="76" r="7" fill="#1d7a4c"/>`,
-  qorqiz: `<path d="M30 34Q24 70 30 96L40 92L38 45M70 34Q76 70 70 96L60 92L62 45" fill="#f3c34f"/>
-    <path d="M33 60Q50 54 67 60L86 122H14Z" fill="#4aaee8"/><path d="M12 118H88V127H12ZM46 62H54L58 122H42Z" fill="#fff"/>${face}
-    <path d="M43 50Q50 56 57 50" fill="none" stroke="#c4455a" stroke-width="2"/><path d="M32 40Q34 22 50 23Q66 22 68 40Q58 28 50 31Q40 29 32 40" fill="#f3c34f"/>
-    <path d="M30 27L33 8L42 18L50 3L58 18L67 8L70 27Q50 20 30 27" fill="#bfefff" stroke="#fff"/>`
-};
-all("[data-person]").forEach(el => el.innerHTML =
-  `<svg viewBox="0 0 100 130" width="100%" height="100%">${people[el.dataset.person]}</svg>`);
+/* Qorbobo va Qorqiz: 3D rasm + lokal zaxira */
+const DUO_IMAGE_URL =
+  "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEi-anEWMIqyMv732HiIXiTPiVZCywzaa0X6MjNSZfVN33o16VCTnISVuA6hKVdWjsiJe1GK73IKnRYPyAS8AJb7MHr562_ZgH1piS1XueqkXqOGKKYQhoK2VKAPvyqAVEhQZN7Dl-hgx5o/s1600/index.jpg";
 
-/* O‘z rasmlaringiz: qorbobo.png va qorqiz.png bo‘lsa, shular chiqadi */
-["qorbobo", "qorqiz"].forEach(name => {
-  const img = new Image();
-  img.onload = () => all(`[data-person="${name}"]`).forEach(box => {
-    const copy = img.cloneNode();
-    copy.style.cssText = "width:100%;height:100%;object-fit:contain";
-    box.replaceChildren(copy);
-  });
-  img.src = name + ".png";
-});
+function renderDuoCharacters() {
+  const localFallback = "qorbobo-qorqiz.jpg";
+  const applyImage = src => {
+    all('[data-person="qorbobo"], [data-person="qorqiz"]').forEach(box => {
+      const tag = box.querySelector(".role-tag");
+      const img = document.createElement("img");
+      img.src = src;
+      img.alt = "Qorbobo va Qorqiz 3D rasmi";
+      box.replaceChildren(img);
+      if (tag) box.appendChild(tag);
+    });
+  };
 
-/* 3D archalar */
+  const probe = new Image();
+  probe.referrerPolicy = "no-referrer";
+  probe.onload = () => applyImage(DUO_IMAGE_URL);
+  probe.onerror = () => applyImage(localFallback);
+  probe.src = DUO_IMAGE_URL;
+}
+renderDuoCharacters();
+
+/* 3D Archa */
 async function trees() {
   const T = await import("https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js");
   const scene = new T.Scene(), tree = new T.Group();
-  const sun = new T.DirectionalLight(0xffffff, 2);
-  sun.position.set(4, 7, 5);
-  scene.add(tree, sun, new T.HemisphereLight(0xffffff, 0x35607a, 2));
-  const mat = c => new T.MeshStandardMaterial({ color: c, roughness: 0.5 });
+
+  const sun = new T.DirectionalLight(0xfff4d6, 2.2);
+  sun.position.set(5, 8, 6);
+  const rim = new T.DirectionalLight(0x88ccff, 1.1);
+  rim.position.set(-5, 4, -4);
+  scene.add(tree, sun, rim, new T.HemisphereLight(0xcfe8ff, 0x1e3528, 1.5));
+
+  const mat = (c, rough = 0.55, metal = 0) =>
+    new T.MeshStandardMaterial({ color: c, roughness: rough, metalness: metal });
   const add = (geo, m, x, y, z) => {
     const mesh = new T.Mesh(geo, m);
     mesh.position.set(x, y, z);
     tree.add(mesh);
     return mesh;
   };
-  add(new T.CylinderGeometry(0.25, 0.3, 1, 16), mat(0x6b4128), 0, 0.5, 0);
-  add(new T.CylinderGeometry(2.5, 2.7, 0.2, 48), mat(0xf4fbff), 0, -0.1, 0);
-  const radius = y => 1.85 * (1 - (y - 0.8) / 4.1) * (1.16 - 0.16 * (y * 1.7 % 1));
-  const leaf = new T.ConeGeometry(0.075, 0.48, 5);
-  const greens = [0x0f5b45, 0x176e52, 0x228060].map(mat);
+
+  add(new T.CylinderGeometry(0.24, 0.34, 1.1, 16), mat(0x52311d, 0.9), 0, 0.5, 0);
+  add(new T.CylinderGeometry(2.6, 2.85, 0.22, 48), mat(0xf4fbff, 0.8), 0, -0.1, 0);
+
+  const radius = y => 1.95 * (1 - (y - 0.75) / 4.25) * (1.18 - 0.18 * ((y * 1.9) % 1));
+  const leaf = new T.ConeGeometry(0.085, 0.54, 5);
+  const greens = [0x0b4a34, 0x115e43, 0x177050, 0x1f825e].map(c => mat(c, 0.75));
   const up = new T.Vector3(0, 1, 0);
-  for (let i = 0; i < 1800; i++) {
-    const y = 0.8 + 4 * (1 - Math.sqrt(Math.random())), a = Math.random() * 6.283;
-    const r = radius(y) * (0.55 + Math.random() * 0.45);
-    add(leaf, greens[i % 3], Math.cos(a) * r, y, Math.sin(a) * r)
-      .quaternion.setFromUnitVectors(up, new T.Vector3(Math.cos(a), -0.25, Math.sin(a)).normalize());
+  for (let i = 0; i < 2800; i++) {
+    const y = 0.75 + 4.2 * (1 - Math.sqrt(Math.random()));
+    const a = Math.random() * Math.PI * 2;
+    const r = radius(y) * (0.45 + Math.random() * 0.58);
+    const m = add(leaf, greens[i % greens.length], Math.cos(a) * r, y, Math.sin(a) * r);
+    m.quaternion.setFromUnitVectors(up, new T.Vector3(Math.cos(a), -0.32, Math.sin(a)).normalize());
   }
-  const colors = [0xd9273f, 0xf2b632, 0x2f8fd8].map(mat);
-  const ball = new T.SphereGeometry(0.12, 16, 12);
-  for (let i = 0; i < 50; i++) {
-    const y = 1 + i * 0.066, a = i * 2.4, r = radius(y) + 0.08;
-    add(ball, colors[i % 3], Math.cos(a) * r, y, Math.sin(a) * r);
+
+  const ballColors = [
+    mat(0xe0203a, 0.15, 0.8),
+    mat(0xffc938, 0.15, 0.9),
+    mat(0x2890e8, 0.15, 0.8),
+    mat(0xf5f5f5, 0.18, 0.7)
+  ];
+  const ball = new T.SphereGeometry(0.115, 20, 16);
+  for (let i = 0; i < 64; i++) {
+    const y = 0.95 + i * 0.056;
+    const a = i * 2.399;
+    const r = radius(y) + 0.06;
+    add(ball, ballColors[i % ballColors.length], Math.cos(a) * r, y, Math.sin(a) * r);
   }
-  const lamp = mat(0xffe27a);
-  lamp.emissive.set(0xffc930);
-  const bulb = new T.SphereGeometry(0.05, 8, 6);
-  for (let i = 0; i < 150; i++) {
-    const y = 0.95 + i * 0.024, a = i * 0.27, r = radius(y) + 0.12;
-    add(bulb, lamp, Math.cos(a) * r, y, Math.sin(a) * r);
+
+  const lampColors = [0xffea75, 0xff4d6d, 0x4cc9f0, 0x72efdd];
+  const lampMats = lampColors.map(c => {
+    const m = mat(c, 0.2);
+    m.emissive.set(c);
+    m.emissiveIntensity = 1.6;
+    return m;
+  });
+  const bulb = new T.SphereGeometry(0.048, 10, 8);
+  for (let i = 0; i < 180; i++) {
+    const y = 0.88 + i * 0.0215;
+    const a = i * 0.31;
+    const r = radius(y) + 0.1;
+    add(bulb, lampMats[i % lampMats.length], Math.cos(a) * r, y, Math.sin(a) * r);
   }
-  add(new T.OctahedronGeometry(0.35), lamp, 0, 5.05, 0);
-  for (let i = 0; i < 6; i++)
-    add(new T.BoxGeometry(0.4, 0.4, 0.4), colors[i % 3], Math.cos(i) * 2, 0.2, Math.sin(i) * 2);
+
+  const starMat = mat(0xffd24a, 0.2, 0.9);
+  starMat.emissive.set(0xffb703);
+  add(new T.OctahedronGeometry(0.38, 0), starMat, 0, 5.15, 0);
 
   const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
   function view(canvas, zoom) {
     const renderer = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
     const camera = new T.PerspectiveCamera(40, 1, 0.1, 100);
-    const s = { angle: 0, height: 3.8, dist: 11, drag: null, width: 0, tall: 0 };
+    const s = { angle: 0, height: 3.6, dist: 11.2, drag: null, width: 0, tall: 0 };
     canvas.onpointerdown = e => { s.drag = e; canvas.setPointerCapture(e.pointerId); };
     canvas.onpointermove = e => {
       if (!s.drag) return;
       s.angle += (e.clientX - s.drag.clientX) * 0.01;
-      s.height = clamp(s.height + (e.clientY - s.drag.clientY) * 0.03, 2, 9);
+      s.height = clamp(s.height + (e.clientY - s.drag.clientY) * 0.03, 1.8, 9);
       s.drag = e;
     };
     canvas.onpointerup = canvas.onpointercancel = () => s.drag = null;
@@ -266,7 +368,7 @@ async function trees() {
       }
       tree.rotation.y = s.angle;
       camera.position.set(0, s.height, s.dist * Math.max(1, 0.95 / camera.aspect));
-      camera.lookAt(0, 2.5, 0);
+      camera.lookAt(0, 2.55, 0);
       renderer.render(scene, camera);
     };
     return s;
@@ -281,7 +383,7 @@ async function trees() {
   $("spin").onclick = () => { spin = !spin; labels(); };
   $("lights").onclick = () => { lights = !lights; labels(); };
   $("reset").onclick = () => {
-    Object.assign(main, { angle: 0, height: 3.8, dist: 11 });
+    Object.assign(main, { angle: 0, height: 3.6, dist: 11.2 });
     spin = lights = true;
     labels();
   };
@@ -289,8 +391,11 @@ async function trees() {
 
   function frame(time) {
     requestAnimationFrame(frame);
-    lamp.emissiveIntensity = lights ? 1.5 + Math.sin(time / 300) : 0;
-    if (!hero.drag) hero.angle += 0.008;
+    lampMats.forEach((m, idx) => {
+      m.emissiveIntensity = lights ? 1.2 + Math.sin(time / 280 + idx * 1.6) * 0.8 : 0;
+    });
+    starMat.emissiveIntensity = lights ? 1.3 + Math.sin(time / 400) * 0.4 : 0.2;
+    if (!hero.drag) hero.angle += 0.007;
     if (spin && !main.drag) main.angle += $("speed").value / 4000;
     hero.draw();
     main.draw();
