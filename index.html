@@ -1,261 +1,158 @@
 <!DOCTYPE html>
 <html lang="uz">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Yangi yil — Muzli mo‘jizalar olami</title>
-  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yangi yil — Muzli mo‘jizalar olami</title>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;700;800&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="loader" id="loader">
-    <div class="loader-snow">❄</div>
-    <h3>Sehrli olam yuklanmoqda...</h3>
+<div class="loader" id="loader">❄<br>Sehrli olam yuklanmoqda...</div>
+<div class="snow" id="snow"></div>
+
+<header class="header">
+  <a href="#home" class="logo">❄ YANGI YIL</a>
+  <button class="menu-button" id="menu">☰</button>
+  <nav class="nav" id="nav">
+    <a href="#home">Bosh sahifa</a><a href="#countdown">Hisoblagich</a><a href="#tree">Sehrli archa</a><a href="#gallery">Galereya</a><a href="#wishes">Tilaklar</a>
+  </nav>
+  <button class="theme-button" id="theme">◐</button>
+</header>
+
+<section class="hero" id="home">
+  <div class="video"><iframe id="video" title="Yangi yil videosi" allow="autoplay; encrypted-media" referrerpolicy="strict-origin-when-cross-origin" src="https://www.youtube.com/embed/pH7U1jtAg64?autoplay=1&mute=1&loop=1&playlist=pH7U1jtAg64&controls=0&playsinline=1&rel=0&enablejsapi=1"></iframe></div>
+  <div class="shade"></div>
+  <div class="hero-content">
+    <p class="eyebrow">✦ QISHNING ENG GO‘ZAL MO‘JIZASI ✦</p>
+    <h1>Yangi yil<br><span>mo‘jizalariga</span><br>xush kelibsiz!</h1>
+    <p class="hero-text">Oppoq qorlar, porloq chiroqlar va unutilmas lahzalar olamiga sayohat boshlanadi.</p>
+    <div class="hero-buttons"><a href="#tree" class="button gold">Sehrli archani ko‘rish</a><a href="#countdown" class="button">Bayramni kutish</a></div>
   </div>
-  <div class="scroll-progress" id="scrollProgress"></div>
-  <div class="snow-layer" id="snowLayer"></div>
+  <canvas class="hero-tree" id="heroTree"></canvas>
+  <div class="greeting"><p>Yangi yil muborak! 🎉</p><div data-person="qorbobo"></div><div data-person="qorqiz"></div></div>
+  <button class="button sound" id="sound">🔇 Ovozni yoqish</button>
+</section>
 
-  <header class="header" id="header">
-    <a href="#home" class="logo">❄ YANGI YIL</a>
-    <button class="menu-button" id="menuButton" aria-label="Menyuni ochish">☰</button>
-    <nav class="nav" id="nav">
-      <a href="#home">Bosh sahifa</a>
-      <a href="#countdown">Hisoblagich</a>
-      <a href="#tree">Sehrli archa</a>
-      <a href="#gallery">Galereya</a>
-      <a href="#wishes">Tilaklar</a>
-    </nav>
-    <button class="theme-button" id="themeButton" aria-label="Ranglarni almashtirish">◐</button>
-  </header>
+<section class="section soft" id="countdown">
+  <div class="heading"><h2>Yangi yilgacha qancha vaqt qoldi?</h2></div>
+  <div class="grid four">
+    <div class="card time-card"><strong id="days">00</strong>Kun</div>
+    <div class="card time-card"><strong id="hours">00</strong>Soat</div>
+    <div class="card time-card"><strong id="minutes">00</strong>Daqiqa</div>
+    <div class="card time-card"><strong id="seconds">00</strong>Soniya</div>
+  </div>
+  <p class="center" id="countdownMessage">Yangi yil mo‘jizasi yaqinlashmoqda! ✨</p>
+</section>
 
-  <main>
-    <section class="hero" id="home">
-      <div class="hero-content reveal">
-        <p class="eyebrow">✦ QISHNING ENG GO‘ZAL MO‘JIZASI ✦</p>
-        <h1>Yangi yil<br><span>mo‘jizalariga</span><br>xush kelibsiz!</h1>
-        <p class="hero-description">Oppoq qorlar, porloq chiroqlar va unutilmas lahzalar olamiga sayohat boshlanadi.</p>
-        <div class="hero-buttons">
-          <a href="#tree" class="primary-button">Sehrli archani ko‘rish ↗</a>
-          <a href="#countdown" class="secondary-button">Bayramni kutish</a>
-        </div>
-        <div class="hero-note">❄ Har bir qor parchasi — yangi bir mo‘jiza</div>
-      </div>
-      <div class="hero-decoration">
-        <div class="hero-moon"></div>
-        <div class="hero-star star-one">✦</div>
-        <div class="hero-star star-two">✧</div>
-        <div class="hero-star star-three">✦</div>
-        <div class="hero-tree">🎄</div>
-        <div class="hero-snowman">☃</div>
-      </div>
-      <a href="#countdown" class="scroll-down">PASTGA O‘TING ↓</a>
-    </section>
+<section class="section tree-section" id="tree">
+  <div class="heading"><h2>360° sehrli archa</h2><p>Sichqoncha yoki barmog‘ingiz bilan aylantiring.</p></div>
+  <div class="stage" id="stage"><canvas id="mainTree"></canvas></div>
+  <div class="controls">
+    <button class="button" id="spin">Ⅱ Aylanishni to‘xtatish</button>
+    <button class="button" id="reset">↻ Qayta boshlash</button>
+    <button class="button" id="lights">✧ Chiroqlarni o‘chirish</button>
+    <button class="button" id="full">⛶ To‘liq ekran</button>
+  </div>
+  <p class="center">Aylanish tezligi <input id="speed" type="range" min="0" max="100" value="35"></p>
+  <p class="center" id="treeMessage"></p>
+</section>
 
-    <section class="section countdown-section" id="countdown">
-      <div class="section-heading reveal">
-        <p class="eyebrow">✧ KUTILGAN LAHZA ✧</p>
-        <h2>Yangi yilgacha qancha vaqt qoldi?</h2>
-        <p>Har bir soniya bizni yangi orzular sari yaqinlashtiradi.</p>
-      </div>
-      <div class="countdown-grid reveal">
-        <div class="time-card"><strong id="days">00</strong><span>Kun</span></div>
-        <div class="time-card"><strong id="hours">00</strong><span>Soat</span></div>
-        <div class="time-card"><strong id="minutes">00</strong><span>Daqiqa</span></div>
-        <div class="time-card"><strong id="seconds">00</strong><span>Soniya</span></div>
-      </div>
-      <p class="countdown-message" id="countdownMessage">Yangi yil mo‘jizasi yaqinlashmoqda! ✨</p>
-    </section>
+<section class="section soft">
+  <div class="heading"><h2>Qorli mo‘jiza</h2><p>Qor parchalarining sokin raqsini tomosha qiling.</p></div>
+  <p class="center"><button class="button gold" id="snowButton">Qorni to‘xtatish ✨</button></p>
+</section>
 
-    <section class="section" id="magic">
-      <div class="intro-card reveal">
-        <div class="intro-symbol">❄</div>
-        <div>
-          <p class="eyebrow">MUZLI MO‘JIZALAR OLAMI</p>
-          <h2>Bu yerda qish boshqacha</h2>
-          <p>Sizni oppoq qorlar, sehrli manzaralar, yorqin chiroqlar va bayramona kayfiyat kutmoqda.</p>
-        </div>
-      </div>
-    </section>
+<section class="section">
+  <div class="heading"><h2>Sirli sovg‘alar</h2><p>Birini tanlang va tilakni kashf eting.</p></div>
+  <div class="grid four">
+    <button class="card gift" data-gift="Sizga cheksiz quvonch va baxt tilaymiz!">🎁</button>
+    <button class="card gift" data-gift="Barcha ezgu orzularingiz amalga oshsin!">🎀</button>
+    <button class="card gift" data-gift="Har kuningiz mehr va tabassumga to‘lsin!">🎄</button>
+    <button class="card gift" data-gift="Yangi yil yangi imkoniyatlar olib kelsin!">✨</button>
+  </div>
+</section>
 
-    <section class="section tree-section" id="tree">
-      <div class="section-heading reveal">
-        <p class="eyebrow">✦ ASOSIY MO‘JIZA ✦</p>
-        <h2>360° sehrli archa</h2>
-        <p>Archani sichqoncha yoki barmog‘ingiz bilan aylantiring.</p>
-      </div>
-      <div class="tree-stage reveal" id="treeStage">
-        <canvas id="tree3DCanvas"></canvas>
-        <div class="tree-fallback" id="treeFallback">🎄</div>
-        <div class="tree-label">✧ MUZLI BAYRAM ARCHASI ✧</div>
-      </div>
-      <div class="tree-controls">
-        <button class="control-button" id="treeRotateButton">Ⅱ Aylanishni to‘xtatish</button>
-        <button class="control-button" id="treeResetButton">↻ Qayta boshlash</button>
-        <button class="control-button" id="treeLightsButton">✧ Chiroqlarni o‘chirish</button>
-        <button class="control-button" id="treeFullscreenButton">⛶ To‘liq ekran</button>
-      </div>
-      <label class="tree-speed">Aylanish tezligi
-        <input id="treeSpeed" type="range" min="0" max="100" value="35">
-      </label>
-      <p class="tree-message" id="treeMessage">Sehrli archani aylantirib ko‘ring! ✨</p>
-      <p class="tree-instructions">Aylantirish uchun torting. Sichqoncha g‘ildiragi bilan yaqinlashtiring.</p>
-    </section>
+<section class="section soft" id="gallery">
+  <div class="heading"><h2>Sehrli galereya</h2><p>Suratni bosib, kattalashtiring.</p></div>
+  <div class="grid three">
+    <img class="photo" src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=900" alt="Qorli daraxtlar">
+    <img class="photo" src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=900" alt="Yangi yil archasi">
+    <img class="photo" src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=900" alt="Qishki manzara">
+    <img class="photo" src="https://images.unsplash.com/photo-1544273677-c433136021d4?w=900" alt="Bayram bezaklari">
+    <img class="photo" src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=900" alt="Qorli o‘rmon">
+    <img class="photo" src="https://images.unsplash.com/photo-1512909006721-3d6018887383?w=900" alt="Sovg‘alar">
+  </div>
+</section>
 
-    <section class="section snow-section" id="snow">
-      <div class="section-heading reveal">
-        <p class="eyebrow">❄ OPPOQ QORLAR ❄</p>
-        <h2>Qorli mo‘jiza</h2>
-        <p>Qor parchalarining sokin raqsini tomosha qiling.</p>
-      </div>
-      <div class="snow-art reveal">
-        <div class="snow-art-icon">❄</div>
-        <h3>Qishning sehrli nafasi</h3>
-        <p>Har bir qor parchasi o‘ziga xos va betakrordir.</p>
-        <button class="primary-button" id="snowButton">Qorni to‘xtatish ✨</button>
-      </div>
-    </section>
+<section class="section" id="wishes">
+  <div class="heading"><h2>Tilaklar devori</h2></div>
+  <div class="card narrow">
+    <textarea id="wishInput" maxlength="180" placeholder="Mening yangi yil tilagim..."></textarea>
+    <button class="button gold" id="wishButton">Tilagimni qo‘shish ✨</button>
+    <div id="wishList"></div>
+  </div>
+</section>
 
-    <section class="section" id="gifts">
-      <div class="section-heading reveal">
-        <p class="eyebrow">✧ SOVG‘ALAR VA QUVONCH ✧</p>
-        <h2>Sirli sovg‘alar</h2>
-        <p>Birini tanlang va ichidagi tilakni kashf eting.</p>
-      </div>
-      <div class="gift-grid">
-        <button class="gift-card reveal" data-gift="Sizga cheksiz quvonch va baxt tilaymiz!">🎁<span>1-sovg‘a</span></button>
-        <button class="gift-card reveal" data-gift="Yangi yilda barcha ezgu orzularingiz amalga oshsin!">🎀<span>2-sovg‘a</span></button>
-        <button class="gift-card reveal" data-gift="Har kuningiz mehr va tabassumga to‘lsin!">🎄<span>3-sovg‘a</span></button>
-        <button class="gift-card reveal" data-gift="Yangi yil sizga yangi imkoniyatlar olib kelsin!">✨<span>4-sovg‘a</span></button>
-      </div>
-    </section>
+<section class="section soft">
+  <div class="card narrow" id="music">
+    <h2>Bayram musiqasi</h2>
+    <p class="center"><button class="button gold" id="tune">▶ Bayram kuyini chalish</button>
+    <label class="button">Musiqa tanlash<input type="file" id="file" accept="audio/*" hidden></label></p>
+    <p class="center" id="fileName">Hozircha fayl tanlanmagan.</p>
+    <audio id="player" controls></audio>
+  </div>
+</section>
 
-    <section class="section landscape-section" id="landscape">
-      <div class="section-heading reveal">
-        <p class="eyebrow">❄ QISHKI MANZARA ❄</p>
-        <h2>Oppoq orzular shahri</h2>
-        <p>Qor bilan qoplangan go‘zal manzaradan zavqlaning.</p>
-      </div>
-      <div class="landscape-image reveal">
-        <div class="landscape-caption"><h3>Sokin tun. Yorqin chiroqlar.</h3></div>
-      </div>
-    </section>
+<section class="section">
+  <div class="card narrow"><h3>YANVAR 2027</h3><div class="calendar-day">01</div><p>Yangi sahifa, yangi orzular, yangi umidlar.</p></div>
+</section>
 
-    <section class="section" id="traditions">
-      <div class="section-heading reveal"><p class="eyebrow">BAYRAM AN’ANALARI</p><h2>Yangi yilning go‘zal odatlari</h2></div>
-      <div class="feature-grid">
-        <article class="feature-card reveal"><span>🎄</span><h3>Archani bezash</h3><p>Uyga bayram kayfiyatini olib kirish.</p></article>
-        <article class="feature-card reveal"><span>🎁</span><h3>Sovg‘a ulashish</h3><p>Yaqinlarimizni quvontirish.</p></article>
-        <article class="feature-card reveal"><span>✨</span><h3>Ezgu tilaklar</h3><p>Yangi yilni yaxshi niyatlar bilan kutib olish.</p></article>
-      </div>
-    </section>
+<section class="section soft person">
+  <div class="portrait" data-person="qorbobo"></div>
+  <div><h2>Qorbobo</h2><p>Yaxshi niyatlar va quvonch ulashadigan bayram qahramoni.</p></div>
+</section>
+<section class="section person">
+  <div><h2>Qorqiz</h2><p>Sehrli qish olamining nafis timsoli.</p></div>
+  <div class="portrait" data-person="qorqiz"></div>
+</section>
 
-    <section class="section" id="gallery">
-      <div class="section-heading reveal"><p class="eyebrow">QISHKI LAHZALAR</p><h2>Sehrli galereya</h2><p>Suratni bosib, kattalashtiring.</p></div>
-      <div class="gallery-grid">
-        <img class="gallery-item reveal" src="https://images.unsplash.com/photo-1418985991508-e47386d96a71?w=900" alt="Qorli daraxtlar">
-        <img class="gallery-item reveal" src="https://images.unsplash.com/photo-1512389142860-9c449e58a543?w=900" alt="Yangi yil archasi">
-        <img class="gallery-item reveal" src="https://images.unsplash.com/photo-1483664852095-d6cc6870702d?w=900" alt="Qishki manzara">
-        <img class="gallery-item reveal" src="https://images.unsplash.com/photo-1544273677-c433136021d4?w=900" alt="Bayram bezaklari">
-        <img class="gallery-item reveal" src="https://images.unsplash.com/photo-1517299321609-52687d1bc55a?w=900" alt="Qorli o‘rmon">
-        <img class="gallery-item reveal" src="https://images.unsplash.com/photo-1512909006721-3d6018887383?w=900" alt="Sovg‘alar">
-      </div>
-    </section>
+<section class="section soft">
+  <div class="heading"><h2>Yangi yil ta’mlari</h2></div>
+  <div class="grid three">
+    <div class="card food"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Salat"><h3>Bayram salatlari</h3></div>
+    <div class="card food"><img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=700" alt="Taom"><h3>Bayram taomlari</h3></div>
+    <div class="card food"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700" alt="Shirinlik"><h3>Shirinliklar</h3></div>
+  </div>
+</section>
 
-    <section class="section" id="wishes">
-      <div class="section-heading reveal"><p class="eyebrow">✧ EZGU NIYATLAR ✧</p><h2>Tilaklar devori</h2><p>Yangi yil uchun tilagingizni yozing.</p></div>
-      <div class="wish-box reveal">
-        <textarea id="wishInput" maxlength="180" placeholder="Mening yangi yil tilagim..."></textarea>
-        <button class="primary-button" id="wishButton">Tilagimni qo‘shish ✨</button>
-        <p id="wishMessage" class="wish-message"></p>
-        <div id="wishList" class="wish-list"></div>
-      </div>
-    </section>
+<section class="section">
+  <div class="heading"><h2>Yangi yil viktorinasi</h2></div>
+  <div class="card narrow">
+    <h3 id="question"></h3>
+    <div id="options"></div>
+    <p class="center"><button class="button gold" id="next">Keyingi savol</button></p>
+  </div>
+</section>
 
-    <section class="section" id="music">
-      <div class="music-card reveal">
-        <div class="music-icon">♫</div>
-        <div><p class="eyebrow">BAYRAM OHANGLARI</p><h2>Bayram musiqasi</h2><p>Tayyor kuyni chaling yoki o‘z faylingizni tanlang.</p></div>
-        <label class="primary-button file-button">Musiqa tanlash
-          <input type="file" id="audioFileInput" accept="audio/*" hidden>
-        </label>
-        <p id="audioFileName">Hozircha fayl tanlanmagan.</p>
-        <audio id="newYearAudio" controls></audio>
-      </div>
-    </section>
+<section class="section soft">
+  <div class="heading"><h2>Dunyo vaqti</h2></div>
+  <div class="grid four">
+    <div class="card clock">Toshkent<strong data-zone="Asia/Tashkent"></strong></div>
+    <div class="card clock">London<strong data-zone="Europe/London"></strong></div>
+    <div class="card clock">Tokio<strong data-zone="Asia/Tokyo"></strong></div>
+    <div class="card clock">Nyu-York<strong data-zone="America/New_York"></strong></div>
+  </div>
+</section>
 
-    <section class="section" id="calendar">
-      <div class="section-heading reveal"><p class="eyebrow">YANGI BOSHLANISH</p><h2>Yangi yil taqvimi</h2></div>
-      <div class="calendar-card reveal"><div class="calendar-top">YANVAR <span>2027</span></div><div class="calendar-day">01</div><h3>Yangi yil muborak!</h3><p>Yangi sahifa, yangi orzular, yangi umidlar.</p></div>
-    </section>
+<section class="section final">
+  <h2>Yangi yil<br><span>muborak bo‘lsin!</span></h2>
+  <p class="center">Har bir kuningiz quvonch va mehrga boy bo‘lsin.</p>
+  <p class="center"><a href="#home" class="button gold">Bosh sahifaga qaytish ↑</a></p>
+</section>
+<footer class="footer">© 2027 | Barcha ezgu tilaklar siz bilan bo‘lsin.</footer>
+<div class="toast" id="toast"></div>
 
-    <section class="section character-section" id="qorbobo">
-      <div class="character-icon reveal">🎅</div>
-      <div class="character-copy reveal"><p class="eyebrow">BAYRAM MEHMONI</p><h2>Qorbobo</h2><p>Yaxshi niyatlar va quvonch ulashadigan bayram qahramoni.</p></div>
-    </section>
-
-    <section class="section character-section reverse" id="qorqiz">
-      <div class="character-icon reveal">👸</div>
-      <div class="character-copy reveal"><p class="eyebrow">QISH GO‘ZALLIGI</p><h2>Qorqiz</h2><p>Oppoq qorlar va sehrli qish olamining nafis timsoli.</p></div>
-    </section>
-
-    <section class="section" id="table">
-      <div class="section-heading reveal"><p class="eyebrow">BAYRAMONA DASTURXON</p><h2>Yangi yil ta’mlari</h2><p>Yaqinlar bilan bir dasturxon atrofida jam bo‘lish — katta baxt.</p></div>
-      <div class="food-grid">
-        <article class="food-card reveal"><img src="https://images.unsplash.com/photo-1547592180-85f173990554?w=700" alt="Bayram salati"><h3>Bayram salatlari</h3></article>
-        <article class="food-card reveal"><img src="https://images.unsplash.com/photo-1546549032-9571cd6b27df?w=700" alt="Bayram taomi"><h3>Bayram taomlari</h3></article>
-        <article class="food-card reveal"><img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?w=700" alt="Shirinliklar"><h3>Shirinliklar</h3></article>
-      </div>
-    </section>
-
-    <section class="section quiz-section" id="quiz">
-      <div class="section-heading reveal"><p class="eyebrow">BILIMINGIZNI SINANG</p><h2>Yangi yil viktorinasi</h2></div>
-      <div class="quiz-card reveal">
-        <p id="quizNumber"></p>
-        <h3 id="quizQuestion"></h3>
-        <div id="quizOptions" class="quiz-options"></div>
-        <p id="quizResult"></p>
-        <button id="quizNext" class="primary-button" disabled>Keyingi savol</button>
-      </div>
-    </section>
-
-    <section class="section" id="world">
-      <div class="section-heading reveal"><p class="eyebrow">BAYRAM BUTUN DUNYODA</p><h2>Dunyo vaqti</h2></div>
-      <div class="clock-grid">
-        <div class="clock-card reveal"><span>Toshkent</span><strong data-timezone="Asia/Tashkent">--:--:--</strong></div>
-        <div class="clock-card reveal"><span>London</span><strong data-timezone="Europe/London">--:--:--</strong></div>
-        <div class="clock-card reveal"><span>Tokio</span><strong data-timezone="Asia/Tokyo">--:--:--</strong></div>
-        <div class="clock-card reveal"><span>Nyu-York</span><strong data-timezone="America/New_York">--:--:--</strong></div>
-      </div>
-    </section>
-
-    <section class="section" id="facts">
-      <div class="section-heading reveal"><p class="eyebrow">BILASIZMI?</p><h2>Qiziqarli ma’lumotlar</h2></div>
-      <div class="feature-grid">
-        <article class="feature-card reveal"><span>❄</span><h3>Qor parchalari</h3><p>Qor kristallari turli shakl va naqshlarda hosil bo‘ladi.</p></article>
-        <article class="feature-card reveal"><span>🌍</span><h3>Turli vaqtlar</h3><p>Dunyoning turli joylariga yangi yil turli vaqtda kirib keladi.</p></article>
-        <article class="feature-card reveal"><span>🎄</span><h3>Bayram ramzi</h3><p>Archa ko‘plab mamlakatlarda bayram bezagining muhim qismidir.</p></article>
-      </div>
-    </section>
-
-    <section class="final-section" id="final">
-      <div class="final-content reveal">
-        <p class="eyebrow">✦ YANGI UMIDLAR SARI ✦</p>
-        <h2>Yangi yil<br><span>muborak bo‘lsin!</span></h2>
-        <p>Har bir kuningiz quvonch, mehr va go‘zal lahzalarga boy bo‘lsin.</p>
-        <a href="#home" class="primary-button">Bosh sahifaga qaytish ↑</a>
-      </div>
-      <div class="final-sparkle">✧ ✦ ❄ ✦ ✧</div>
-    </section>
-
-    <footer class="footer">
-      <a href="#home" class="logo">❄ YANGI YIL</a>
-      <p>Sehrli qish olami — quvonch va ezgu tilaklar maskani.</p>
-      <div class="footer-links"><a href="#tree">Archa</a><a href="#gallery">Galereya</a><a href="#wishes">Tilaklar</a></div>
-      <small>© 2027 | Barcha ezgu tilaklar siz bilan bo‘lsin.</small>
-    </footer>
-  </main>
-
-  <div class="toast" id="toast"></div>
-  <script src="script.js"></script>
+<script src="script.js"></script>
 </body>
 </html>
