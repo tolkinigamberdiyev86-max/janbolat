@@ -1,1548 +1,681 @@
-
-/* =====================================================
-   N.YEAR 2027 — PREMIUM NEW YEAR EXPERIENCE
-   COMPLETE CSS
-   Colors: Red / Cream / Blue
-===================================================== */
-
-/* 01. ROOT VARIABLES */
-
 :root {
-    --red: #a71935;
-    --red-dark: #711329;
-    --red-light: #dc4560;
-
-    --cream: #fff2dc;
-    --cream-light: #fffaf1;
-
-    --blue: #83c7e9;
-    --blue-light: #c5eaff;
-    --blue-dark: #173d59;
-
-    --gold: #e8c77e;
-    --gold-light: #ffe9ae;
-
-    --white: #ffffff;
-    --dark: #17121b;
-
-    --font-main: 'Montserrat', sans-serif;
-
-    --shadow:
-        0 15px 45px rgba(35, 10, 20, 0.2);
-
-    --transition: 0.35s ease;
+  --red: #a60020;
+  --red-dark: #39000d;
+  --red-light: #e22c48;
+  --gold: #f4d28b;
+  --cream: #fff4df;
+  --ice: #c8efff;
+  --white: #fff;
+  --dark: #19050b;
 }
-
-/* 02. RESET */
 
 * {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
+html { scroll-behavior: smooth; }
 
 body {
-    font-family: var(--font-main);
-    background: var(--cream-light);
-    color: var(--dark);
-    overflow-x: hidden;
-    min-height: 100vh;
-}
-
-body.no-scroll {
-    overflow: hidden;
-}
-
-button,
-input,
-textarea {
-    font-family: inherit;
-}
-
-button {
-    cursor: pointer;
-}
-
-a {
-    color: inherit;
-    text-decoration: none;
-}
-
-img,
-video,
-canvas {
-    max-width: 100%;
-}
-
-img {
-    display: block;
-    object-fit: cover;
-}
-
-::selection {
-    background: var(--red);
-    color: white;
-}
-
-/* 03. SCROLLBAR */
-
-::-webkit-scrollbar {
-    width: 9px;
-}
-
-::-webkit-scrollbar-track {
-    background: var(--cream);
-}
-
-::-webkit-scrollbar-thumb {
-    background: var(--red);
-    border-radius: 20px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-    background: var(--red-dark);
-}
-
-/* 04. LOADER */
-
-.loader {
-    position: fixed;
-    inset: 0;
-    z-index: 99999;
-    background:
-        radial-gradient(circle, #bd2948, #711329);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-direction: column;
-    gap: 25px;
-    transition: opacity 0.6s ease,
-                visibility 0.6s ease;
-}
-
-.loader.hidden {
-    opacity: 0;
-    visibility: hidden;
-    pointer-events: none;
-}
-
-.loader-logo {
-    font-size: clamp(35px, 7vw, 75px);
-    font-weight: 900;
-    color: var(--gold-light);
-    letter-spacing: 8px;
-    text-shadow: 0 0 35px rgba(255, 233, 174, .5);
-    animation: loaderPulse 1.5s infinite;
-}
-
-.loader-spinner {
-    width: 55px;
-    height: 55px;
-    border: 4px solid rgba(255,255,255,.2);
-    border-top-color: var(--gold-light);
-    border-radius: 50%;
-    animation: spin 1s linear infinite;
-}
-
-.loader-text {
-    color: white;
-    font-size: 12px;
-    letter-spacing: 4px;
-}
-
-/* 05. HEADER */
-
-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 85px;
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 7%;
-    background: rgba(113, 19, 41, .84);
-    backdrop-filter: blur(18px);
-    border-bottom: 1px solid rgba(255,255,255,.15);
-    transition: var(--transition);
-}
-
-header.scrolled {
-    height: 70px;
-    background: rgba(91, 14, 32, .97);
-    box-shadow: 0 8px 30px rgba(0,0,0,.2);
-}
-
-.logo {
-    color: var(--gold-light);
-    font-size: 27px;
-    font-weight: 900;
-    letter-spacing: 3px;
-}
-
-.logo span {
-    color: white;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 28px;
-}
-
-nav a {
-    color: var(--cream);
-    font-size: 12px;
-    font-weight: 700;
-    letter-spacing: 1px;
-    position: relative;
-    transition: var(--transition);
-}
-
-nav a::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    bottom: -8px;
-    width: 0;
-    height: 2px;
-    background: var(--gold);
-    transition: var(--transition);
-}
-
-nav a:hover {
-    color: var(--gold-light);
-}
-
-nav a:hover::after {
-    width: 100%;
-}
-
-.menu-button {
-    display: none;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 28px;
-}
-
-/* 06. SCROLL PROGRESS */
-
-.scroll-progress {
-    position: fixed;
-    top: 0;
-    left: 0;
-    height: 3px;
-    width: 0;
-    z-index: 2000;
-    background: var(--gold-light);
-    box-shadow: 0 0 12px var(--gold);
-}
-
-/* 07. HERO */
-
-.hero {
-    min-height: 100vh;
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 130px 7% 80px;
-    background:
-        linear-gradient(
-            110deg,
-            rgba(100, 12, 32, .88),
-            rgba(22, 60, 88, .48)
-        ),
-        linear-gradient(145deg, #a71935, #173d59);
-    color: white;
-}
-
-.hero-video {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    z-index: 0;
-}
-
-.hero::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    background:
-        linear-gradient(
-            90deg,
-            rgba(80, 10, 30, .75),
-            rgba(20, 45, 70, .25)
-        );
-    pointer-events: none;
-}
-
-.hero-content {
-    position: relative;
-    z-index: 5;
-    width: 100%;
-    max-width: 1100px;
-    text-align: center;
-}
-
-.hero-subtitle {
-    color: var(--gold-light);
-    font-size: 13px;
-    font-weight: 800;
-    letter-spacing: 7px;
-    margin-bottom: 25px;
-}
-
-.hero h1 {
-    color: var(--cream-light);
-    font-size: clamp(45px, 9vw, 110px);
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -4px;
-    text-shadow: 0 8px 30px rgba(0,0,0,.4);
-}
-
-.hero h1 span {
-    display: block;
-    color: var(--gold-light);
-}
-
-.hero-description {
-    max-width: 650px;
-    margin: 30px auto;
-    color: rgba(255,255,255,.9);
-    font-size: 15px;
-    line-height: 2;
-}
-
-.hero-buttons {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 15px;
-    margin-top: 35px;
-}
-
-/* 08. BUTTONS */
-
-.btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    padding: 16px 32px;
-    border-radius: 50px;
-    border: 1px solid transparent;
-    font-size: 12px;
-    font-weight: 800;
-    letter-spacing: 1px;
-    transition: var(--transition);
-}
-
-.btn-primary {
-    background: var(--gold);
-    color: var(--red-dark);
-    box-shadow: 0 8px 25px rgba(232,199,126,.25);
-}
-
-.btn-primary:hover {
-    background: white;
-    transform: translateY(-5px);
-    box-shadow: 0 15px 35px rgba(255,255,255,.2);
-}
-
-.btn-outline {
-    border-color: rgba(255,255,255,.7);
-    color: white;
-    background: rgba(255,255,255,.08);
-}
-
-.btn-outline:hover {
-    background: white;
-    color: var(--red);
-    transform: translateY(-5px);
-}
-
-/* 09. HERO DECORATIONS */
-
-.hero-decoration {
-    position: absolute;
-    pointer-events: none;
-    z-index: 2;
-    opacity: .7;
-}
-
-.hero-decoration.left {
-    left: 3%;
-    top: 30%;
-    font-size: 55px;
-}
-
-.hero-decoration.right {
-    right: 4%;
-    top: 25%;
-    font-size: 65px;
-}
-
-.floating-star {
-    position: absolute;
-    color: var(--gold-light);
-    animation: floatingStar 4s ease-in-out infinite;
-    pointer-events: none;
-}
-
-.star-1 {
-    top: 20%;
-    left: 15%;
-    font-size: 25px;
-}
-
-.star-2 {
-    top: 60%;
-    right: 15%;
-    font-size: 35px;
-    animation-delay: 1s;
-}
-
-.star-3 {
-    bottom: 15%;
-    left: 25%;
-    font-size: 20px;
-    animation-delay: 2s;
-}
-
-/* 10. HERO TREE */
-
-.hero-tree {
-    position: relative;
-    margin: 40px auto 0;
-    width: min(100%, 420px);
-    cursor: pointer;
-    transition: transform .5s ease;
-}
-
-.hero-tree:hover {
-    transform: scale(1.04);
-}
-
-.hero-tree img {
-    width: 100%;
-    filter: drop-shadow(0 15px 30px rgba(0,0,0,.4));
-}
-
-.hero-tree.tree-active {
-    animation: treeMagic 1s ease-in-out;
-}
-
-/* 11. SECTION GENERAL */
-
-section {
-    position: relative;
-}
-
-.section {
-    padding: 110px 7%;
-}
-
-.section-heading {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 65px;
-}
-
-.section-label {
-    display: inline-block;
-    color: var(--red);
-    font-size: 11px;
-    font-weight: 900;
-    letter-spacing: 5px;
-    margin-bottom: 18px;
-}
-
-.section-heading h2 {
-    font-size: clamp(30px, 5vw, 55px);
-    color: var(--red-dark);
-    font-weight: 900;
-    line-height: 1.2;
-}
-
-.section-heading p {
-    margin-top: 20px;
-    color: #76666a;
-    line-height: 1.9;
-    font-size: 14px;
-}
-
-/* 12. COUNTDOWN */
-
-.countdown-section {
-    background:
-        linear-gradient(135deg, #78142d, #a71935);
-    color: white;
-    text-align: center;
-    padding: 90px 7%;
-}
-
-.countdown-section h2 {
-    font-size: clamp(30px, 5vw, 50px);
-    color: var(--gold-light);
-    margin-bottom: 20px;
-}
-
-.countdown-description {
-    color: rgba(255,255,255,.8);
-    margin-bottom: 45px;
-}
-
-.countdown {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-
-.countdown-item {
-    width: 125px;
-    min-height: 135px;
-    padding: 25px 10px;
-    background: rgba(255,255,255,.1);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 20px;
-    backdrop-filter: blur(12px);
-}
-
-.countdown-item span {
-    display: block;
-    color: var(--gold-light);
-    font-size: 42px;
-    font-weight: 900;
-}
-
-.countdown-item small {
-    display: block;
-    margin-top: 10px;
-    font-size: 10px;
-    letter-spacing: 2px;
-}
-
-/* 13. CARDS */
-
-.cards-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 28px;
-}
-
-.card {
-    background: white;
-    border-radius: 22px;
-    overflow: hidden;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-    border: 1px solid rgba(167,25,53,.08);
-}
-
-.card:hover {
-    transform: translateY(-12px);
-    box-shadow: 0 25px 55px rgba(90,20,40,.18);
-}
-
-.card-image {
-    height: 250px;
-    overflow: hidden;
-}
-
-.card-image img {
-    width: 100%;
-    height: 100%;
-    transition: transform .6s ease;
-}
-
-.card:hover .card-image img {
-    transform: scale(1.1);
-}
-
-.card-content {
-    padding: 28px;
-}
-
-.card-content h3 {
-    color: var(--red-dark);
-    font-size: 20px;
-    margin-bottom: 15px;
-}
-
-.card-content p {
-    color: #776d70;
-    font-size: 13px;
-    line-height: 1.9;
-}
-
-/* 14. CHRISTMAS TREE SECTION */
-
-.tree-section {
-    background:
-        radial-gradient(
-            circle at center,
-            rgba(131,199,233,.3),
-            transparent 60%
-        ),
-        linear-gradient(135deg, #fff5e5, #d8edfa);
-    overflow: hidden;
-    padding: 100px 5%;
-}
-
-.tree-stage {
-    position: relative;
-    width: 100%;
-    max-width: 1100px;
-    height: 690px;
-    min-height: 500px;
-    margin: auto;
-    overflow: hidden;
-    border-radius: 35px;
-    isolation: isolate;
-    background:
-        radial-gradient(
-            circle at 50% 45%,
-            rgba(145,200,232,.32),
-            transparent 48%
-        ),
-        linear-gradient(145deg, #8f1830, #315b78);
-    box-shadow: 0 25px 60px rgba(30,50,70,.2);
-}
-
-#mainTree,
-#heroTree {
-    display: block;
-    width: 100%;
-    height: 100%;
-}
-
-#mainTree {
-    position: absolute;
-    inset: 0;
-}
-
-.tree-label {
-    position: absolute;
-    top: 35px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 5;
-    color: var(--gold-light);
-    font-size: clamp(20px, 4vw, 35px);
-    font-weight: 900;
-    text-align: center;
-    width: 90%;
-    text-shadow: 0 4px 15px rgba(0,0,0,.4);
-}
-
-.tree-controls {
-    position: relative;
-    z-index: 10;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 12px;
-    padding: 25px;
-}
-
-.tree-controls button {
-    padding: 13px 22px;
-    border: 1px solid var(--gold);
-    border-radius: 30px;
-    background: var(--red);
-    color: white;
-    font-weight: 700;
-    transition: var(--transition);
-}
-
-.tree-controls button:hover {
-    background: var(--gold);
-    color: var(--red-dark);
-    transform: translateY(-3px);
-}
-
-/* 15. TREE WRAPPER */
-
-.tree-wrapper {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-height: 550px;
-}
-
-.tree-wrapper.active {
-    filter: drop-shadow(0 0 25px var(--gold));
-}
-
-.tree-lights {
-    animation: treeLights 2s infinite alternate;
-}
-
-/* 16. SNOW */
-
-.snow-container {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    overflow: hidden;
-    z-index: 3;
-}
-
-.snowflake {
-    position: absolute;
-    top: -20px;
-    color: white;
-    opacity: .8;
-    animation: snowfall linear infinite;
-    text-shadow: 0 0 8px white;
+  font-family: "Montserrat", sans-serif;
+  color: var(--cream);
+  background:
+    radial-gradient(ellipse at 75% 15%, rgba(220, 35, 60, .42), transparent 35%),
+    linear-gradient(135deg, #700016, #a60020 48%, #4b0011);
+  overflow-x: hidden;
 }
 
 #snowCanvas {
-    position: fixed;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    z-index: 900;
-    pointer-events: none;
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 20;
 }
 
-/* 17. WORLD CLOCKS */
-
-.world-clock-section {
-    background: var(--cream);
-    padding: 90px 7%;
+.header {
+  height: 78px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  width: 100%;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid rgba(255,255,255,.13);
+  background: rgba(55,0,13,.22);
+  backdrop-filter: blur(12px);
 }
 
-.clock-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
+.logo {
+  color: var(--cream);
+  font-size: 25px;
+  font-weight: 800;
+  text-decoration: none;
+  letter-spacing: 3px;
 }
 
-.clock-card {
-    padding: 35px 20px;
-    text-align: center;
-    background: white;
-    border-radius: 22px;
-    box-shadow: var(--shadow);
-    border-top: 4px solid var(--red);
+.logo span { color: var(--gold); }
+
+.header nav { display: flex; gap: 34px; }
+
+.header nav a {
+  color: var(--cream);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: .25s;
 }
 
-.clock-card h3 {
-    color: var(--red-dark);
-    font-size: 18px;
-    margin-bottom: 20px;
+.header nav a:hover { color: var(--gold); }
+
+.menu-button {
+  display: none;
+  border: 0;
+  background: transparent;
+  color: white;
+  font-size: 27px;
 }
 
-.clock-card .clock-time {
-    color: var(--blue-dark);
-    font-size: clamp(25px, 4vw, 38px);
-    font-weight: 900;
-    letter-spacing: 2px;
+.hero {
+  min-height: 760px;
+  padding: 130px 7% 75px;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  align-items: center;
+  gap: 30px;
+  position: relative;
 }
 
-.clock-card p {
-    margin-top: 12px;
-    color: #8b7c80;
-    font-size: 12px;
+.hero-copy { max-width: 620px; position: relative; z-index: 2; }
+
+.eyebrow {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 700;
 }
 
-/* 18. SNOW GLOBE */
-
-.globe-section {
-    padding: 100px 7%;
-    background: linear-gradient(135deg, #173d59, #315b78);
-    color: white;
-    text-align: center;
+.hero h1 {
+  font-size: clamp(48px, 6.5vw, 86px);
+  line-height: 1.06;
+  margin: 25px 0;
+  font-weight: 800;
+  letter-spacing: -3px;
 }
 
-.globe-wrapper {
-    width: 260px;
-    height: 260px;
-    margin: 40px auto;
-    border: 5px solid rgba(255,255,255,.7);
-    border-radius: 50%;
-    background:
-        radial-gradient(circle at 35% 25%,
-        rgba(255,255,255,.6),
-        rgba(131,199,233,.2) 40%,
-        rgba(10,40,65,.7));
-    box-shadow:
-        0 0 40px rgba(131,199,233,.4),
-        inset 0 0 35px rgba(255,255,255,.3);
-    position: relative;
-    overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 95px;
+.hero h1 span, .section-heading h2 span,
+.santa-copy h2 span { color: var(--gold); }
+
+.hero-copy > p, .santa-copy p {
+  color: rgba(255,244,223,.82);
+  font-size: 15px;
+  line-height: 1.9;
+  max-width: 480px;
 }
 
-.globe-wrapper.shaking {
-    animation: globeShake .6s ease;
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 20px;
+  margin-top: 30px;
+  padding: 16px 24px;
+  border-radius: 5px;
+  background: var(--gold);
+  color: #4a0011;
+  font-weight: 800;
+  text-decoration: none;
+  font-size: 13px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.18);
+  transition: .25s;
 }
 
-.globe-button {
-    padding: 15px 30px;
-    border: none;
-    border-radius: 40px;
-    background: var(--gold);
-    color: var(--red-dark);
-    font-weight: 900;
+.primary-button:hover { transform: translateY(-4px); }
+
+.hero-countdown { margin-top: 45px; }
+.hero-countdown > p { font-size: 12px; color: var(--gold); margin-bottom: 12px; }
+
+.countdown { display: flex; gap: 10px; }
+
+.countdown div {
+  min-width: 72px;
+  padding: 12px 8px;
+  text-align: center;
+  border: 1px solid rgba(244,210,139,.4);
+  background: rgba(35,0,10,.3);
+  border-radius: 7px;
 }
 
-/* 19. GIFTS */
+.countdown strong { display: block; font-size: 25px; color: white; }
+.countdown small { color: var(--gold); font-size: 9px; text-transform: uppercase; }
 
-.gifts-section {
-    padding: 100px 7%;
-    background: var(--cream-light);
+.countdown-message { margin-top: 10px; color: var(--cream) !important; }
+
+.hero-scene {
+  min-height: 560px;
+  position: relative;
+  display: grid;
+  place-items: center;
 }
 
-.gifts-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 22px;
+.scene-glow {
+  position: absolute;
+  width: 75%;
+  height: 75%;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,221,150,.25), transparent 68%);
+  filter: blur(15px);
 }
 
-.gift-card {
-    background: white;
-    border-radius: 20px;
-    padding: 35px 20px;
-    text-align: center;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
-    cursor: pointer;
+#heroTreeCanvas {
+  width: 100%;
+  height: 570px;
+  display: block;
+  position: relative;
+  z-index: 1;
 }
 
-.gift-card:hover {
-    transform: translateY(-10px) rotate(-2deg);
-    background: #fff4e2;
+.scene-label {
+  position: absolute;
+  bottom: 5px;
+  color: var(--gold);
+  letter-spacing: 4px;
+  font-size: 11px;
 }
 
-.gift-icon {
-    font-size: 55px;
-    margin-bottom: 20px;
+.santa-section {
+  padding: 80px 10%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  align-items: center;
+  background: linear-gradient(110deg, rgba(42,0,12,.4), rgba(255,255,255,.035));
+  border-top: 1px solid rgba(255,255,255,.08);
+  border-bottom: 1px solid rgba(255,255,255,.08);
 }
 
-.gift-card h3 {
-    color: var(--red-dark);
-    font-size: 16px;
+.santa-image-scene {
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  overflow: hidden;
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 50% 35%, rgba(255,228,174,.23), transparent 45%),
+    linear-gradient(145deg, rgba(28,0,9,.55), rgba(255,255,255,.06));
 }
 
-.gift-card p {
-    color: #88777a;
-    margin-top: 12px;
-    font-size: 12px;
-    line-height: 1.8;
+.santa-glow {
+  position: absolute;
+  width: 240px;
+  height: 300px;
+  background: rgba(255,220,150,.13);
+  filter: blur(45px);
+  border-radius: 50%;
 }
 
-/* 20. GALLERY */
-
-.gallery-section {
-    padding: 100px 7%;
-    background: #f5e9db;
+.santa-figure {
+  position: relative;
+  width: 220px;
+  height: 330px;
+  filter: drop-shadow(0 20px 20px rgba(0,0,0,.3));
+  animation: santaFloat 4s ease-in-out infinite;
 }
 
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
+@keyframes santaFloat {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-9px); }
 }
 
-.gallery-item {
-    height: 270px;
-    border-radius: 18px;
-    overflow: hidden;
-    cursor: pointer;
-    position: relative;
+.santa-head {
+  position: absolute;
+  top: 48px;
+  left: 65px;
+  width: 90px;
+  height: 95px;
+  border-radius: 48% 48% 45% 45%;
+  background: #e9b98e;
+  z-index: 3;
+  box-shadow: inset -9px -5px 12px rgba(100,35,10,.15);
 }
 
-.gallery-item img {
-    width: 100%;
-    height: 100%;
-    transition: transform .6s ease;
+.santa-face { position: absolute; inset: 0; }
+
+.santa-hat {
+  position: absolute;
+  z-index: 5;
+  top: 20px;
+  left: 61px;
+  width: 100px;
+  height: 65px;
+  background: #b50025;
+  border-radius: 70% 20% 0 0;
+  transform: rotate(-8deg);
 }
 
-.gallery-item:hover img {
-    transform: scale(1.12);
+.santa-hat::before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: -5px;
+  width: 108px;
+  height: 22px;
+  border-radius: 20px;
+  background: #fff8e9;
+  box-shadow: 0 3px 8px rgba(0,0,0,.15);
 }
 
-.gallery-item::after {
-    content: "✦";
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    background: rgba(100,10,30,.35);
-    color: white;
-    font-size: 45px;
-    opacity: 0;
-    transition: var(--transition);
+.santa-hat i {
+  position: absolute;
+  right: -13px;
+  top: -4px;
+  width: 24px;
+  height: 24px;
+  background: white;
+  border-radius: 50%;
 }
 
-.gallery-item:hover::after {
-    opacity: 1;
+.eye {
+  position: absolute;
+  top: 38px;
+  width: 7px;
+  height: 8px;
+  border-radius: 50%;
+  background: #30201b;
 }
 
-/* 21. LIGHTBOX */
+.eye-left { left: 24px; }
+.eye-right { right: 24px; }
 
-.lightbox {
-    position: fixed;
-    inset: 0;
-    z-index: 9998;
-    background: rgba(10,10,20,.94);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 30px;
-    opacity: 0;
-    visibility: hidden;
-    transition: var(--transition);
+.nose {
+  position: absolute;
+  top: 48px;
+  left: 39px;
+  width: 14px;
+  height: 13px;
+  border-radius: 50%;
+  background: #c77c62;
+  z-index: 5;
 }
 
-.lightbox.active {
-    opacity: 1;
-    visibility: visible;
+.moustache {
+  position: absolute;
+  top: 54px;
+  width: 35px;
+  height: 19px;
+  background: #fff;
+  border-radius: 50%;
+  z-index: 4;
 }
 
-.lightbox img {
-    max-width: 90%;
-    max-height: 85vh;
-    border-radius: 15px;
-    object-fit: contain;
+.moustache-left { left: 7px; transform: rotate(15deg); }
+.moustache-right { right: 7px; transform: rotate(-15deg); }
+
+.beard {
+  position: absolute;
+  bottom: -25px;
+  left: 9px;
+  width: 72px;
+  height: 65px;
+  background: linear-gradient(120deg, #fff, #e7e5df);
+  border-radius: 20% 20% 50% 50%;
+  clip-path: polygon(0 0,100% 0,90% 65%,50% 100%,10% 65%);
+  z-index: 3;
 }
 
-.lightbox-close {
-    position: absolute;
-    top: 25px;
-    right: 35px;
-    color: white;
-    background: transparent;
-    border: none;
-    font-size: 40px;
+.santa-body {
+  position: absolute;
+  top: 135px;
+  left: 38px;
+  width: 145px;
+  height: 155px;
+  border-radius: 48px 48px 24px 24px;
+  background: linear-gradient(100deg, #8c001d, #d20d32 55%, #850019);
+  box-shadow: inset -12px 0 15px rgba(0,0,0,.18);
 }
 
-/* 22. WISH GENERATOR */
-
-.wish-section {
-    padding: 100px 7%;
-    text-align: center;
-    background: linear-gradient(135deg, #a71935, #711329);
-    color: white;
+.santa-trim {
+  position: absolute;
+  left: 62px;
+  top: 0;
+  width: 20px;
+  height: 100%;
+  background: #fff5e5;
+  border-radius: 10px;
 }
 
-.wish-box {
-    max-width: 700px;
-    margin: 35px auto;
-    padding: 45px;
-    background: rgba(255,255,255,.1);
-    border: 1px solid rgba(255,255,255,.2);
-    border-radius: 25px;
-    backdrop-filter: blur(15px);
+.santa-belt {
+  position: absolute;
+  top: 92px;
+  width: 100%;
+  height: 17px;
+  background: #25160e;
 }
 
-.wish-result {
-    min-height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    color: var(--gold-light);
-    font-size: 20px;
-    font-weight: 700;
-    line-height: 1.8;
+.santa-buckle {
+  position: absolute;
+  top: 88px;
+  left: 60px;
+  width: 26px;
+  height: 25px;
+  border: 5px solid var(--gold);
+  border-radius: 4px;
+  z-index: 2;
 }
 
-.wish-box button {
-    margin-top: 25px;
+.santa-arm {
+  position: absolute;
+  top: 151px;
+  width: 42px;
+  height: 115px;
+  border-radius: 25px;
+  background: linear-gradient(90deg, #8e001d, #c30a2e);
+  z-index: -1;
 }
 
-.wish-input {
-    width: 100%;
-    padding: 17px;
-    margin-top: 20px;
-    border-radius: 12px;
-    border: 1px solid rgba(255,255,255,.3);
-    background: rgba(255,255,255,.12);
-    color: white;
-    outline: none;
+.arm-left { left: 16px; transform: rotate(22deg); }
+.arm-right { right: 10px; transform: rotate(-22deg); }
+
+.santa-boots {
+  position: absolute;
+  bottom: 0;
+  left: 43px;
+  display: flex;
+  gap: 23px;
 }
 
-.wish-input::placeholder {
-    color: rgba(255,255,255,.65);
+.santa-boots i {
+  width: 57px;
+  height: 27px;
+  border-radius: 20px 20px 9px 9px;
+  background: #24130e;
 }
 
-/* 23. QUIZ */
-
-.quiz-section {
-    padding: 100px 7%;
-    background: var(--cream);
+.santa-copy h2 {
+  font-size: clamp(35px, 4vw, 55px);
+  line-height: 1.2;
+  margin: 20px 0;
 }
 
-.quiz-container {
-    max-width: 750px;
-    margin: auto;
-    background: white;
-    padding: 40px;
-    border-radius: 25px;
-    box-shadow: var(--shadow);
+.magic-section, .wishes-section { padding: 100px 7%; }
+
+.section-heading { text-align: center; margin-bottom: 45px; }
+
+.section-heading h2 {
+  font-size: clamp(36px, 5vw, 58px);
+  margin: 17px 0;
 }
 
-.quiz-question {
-    font-size: 21px;
-    color: var(--red-dark);
-    margin-bottom: 25px;
-    font-weight: 800;
+.section-heading p {
+  color: rgba(255,244,223,.75);
+  font-size: 13px;
+  line-height: 1.8;
 }
 
-.quiz-options {
-    display: grid;
-    gap: 14px;
+.tree-card {
+  max-width: 1050px;
+  margin: auto;
+  padding: 20px;
+  border-radius: 18px;
+  border: 1px solid rgba(244,210,139,.25);
+  background: linear-gradient(145deg, rgba(31,0,9,.62), rgba(255,255,255,.07));
+  box-shadow: 0 25px 80px rgba(25,0,7,.25);
 }
 
-.quiz-option {
-    padding: 17px 20px;
-    border: 1px solid #ead8d0;
-    border-radius: 12px;
-    background: #fffaf5;
-    text-align: left;
-    color: var(--dark);
-    transition: var(--transition);
+.tree-stage {
+  position: relative;
+  height: 570px;
+  border-radius: 12px;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 50% 45%, rgba(255,214,130,.13), transparent 45%),
+    linear-gradient(#41000f, #190009);
 }
 
-.quiz-option:hover {
-    border-color: var(--red);
-    background: #fff0e9;
+#hero3DCanvas { width: 100%; height: 100%; display: block; }
+
+.tree-loading {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 13px;
+  pointer-events: none;
 }
 
-.quiz-option.correct {
-    background: #dff5e5;
-    border-color: #4ba86b;
+.tree-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 20px 0 10px;
 }
 
-.quiz-option.wrong {
-    background: #ffe2e2;
-    border-color: #db6262;
+.tree-controls button, .wish-form button {
+  border: 1px solid rgba(244,210,139,.55);
+  border-radius: 5px;
+  background: rgba(255,255,255,.07);
+  color: var(--cream);
+  padding: 13px 18px;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  transition: .25s;
 }
 
-.quiz-next {
-    margin-top: 25px;
+.tree-controls button:hover, .wish-form button:hover {
+  background: var(--gold);
+  color: #45000e;
 }
 
-/* 24. FIREWORKS */
-
-#heroFireworks,
-#finalFireworks {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 4;
+.tree-hint {
+  text-align: center;
+  color: rgba(255,244,223,.55);
+  font-size: 11px;
+  padding: 10px;
 }
 
-#finalFireworks {
-    position: absolute;
+.wishes-section {
+  background: rgba(39,0,10,.28);
+  border-top: 1px solid rgba(255,255,255,.08);
 }
 
-/* 25. THEME SWITCHER */
-
-.theme-switcher {
-    display: flex;
-    align-items: center;
-    gap: 10px;
+.wish-form {
+  max-width: 750px;
+  margin: auto;
+  display: flex;
+  gap: 10px;
 }
 
-.theme-switcher button {
-    width: 25px;
-    height: 25px;
-    border-radius: 50%;
-    border: 2px solid white;
-    cursor: pointer;
+.wish-form input {
+  flex: 1;
+  min-width: 0;
+  border: 1px solid rgba(244,210,139,.4);
+  border-radius: 5px;
+  background: rgba(30,0,8,.45);
+  color: white;
+  padding: 16px;
+  font: inherit;
+  outline: none;
 }
 
-.theme-blue {
-    background: #315b78;
+.wish-form input::placeholder { color: rgba(255,255,255,.5); }
+
+.wish-form button {
+  background: var(--gold);
+  color: #45000e;
+  font-weight: 800;
 }
 
-.theme-purple {
-    background: #744b91;
+.wish-list {
+  max-width: 750px;
+  margin: 25px auto 0;
+  display: grid;
+  gap: 10px;
 }
 
-/* 26. FULLSCREEN */
-
-.fullscreen-button {
-    position: fixed;
-    right: 20px;
-    bottom: 25px;
-    z-index: 800;
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    border: none;
-    background: var(--red);
-    color: white;
-    font-size: 20px;
-    box-shadow: var(--shadow);
-    transition: var(--transition);
+.wish-item {
+  padding: 15px 18px;
+  border: 1px solid rgba(244,210,139,.2);
+  background: rgba(255,255,255,.06);
+  border-radius: 6px;
+  color: var(--cream);
+  font-size: 13px;
 }
-
-.fullscreen-button:hover {
-    transform: scale(1.1);
-    background: var(--red-dark);
-}
-
-/* 27. TOAST */
-
-.toast {
-    position: fixed;
-    bottom: 30px;
-    left: 50%;
-    transform: translate(-50%, 100px);
-    z-index: 10000;
-    background: var(--red-dark);
-    color: white;
-    padding: 17px 25px;
-    border-radius: 15px;
-    box-shadow: var(--shadow);
-    opacity: 0;
-    transition: .4s ease;
-    pointer-events: none;
-    text-align: center;
-    max-width: 90%;
-}
-
-.toast.show {
-    transform: translate(-50%, 0);
-    opacity: 1;
-}
-
-/* 28. FOOTER */
 
 footer {
-    background: #4d1022;
-    color: white;
-    padding: 70px 7% 30px;
-    text-align: center;
+  text-align: center;
+  padding: 65px 20px 30px;
+  background: #260009;
 }
 
-.footer-logo {
-    font-size: 35px;
-    font-weight: 900;
-    color: var(--gold-light);
-    letter-spacing: 5px;
+.footer-star { color: var(--gold); font-size: 30px; }
+footer h2 { margin: 15px 0; font-size: 28px; }
+footer p { color: rgba(255,244,223,.7); font-size: 13px; margin-bottom: 35px; }
+footer small { color: rgba(255,244,223,.4); font-size: 10px; }
+
+.toast {
+  position: fixed;
+  bottom: 25px;
+  left: 50%;
+  transform: translate(-50%, 20px);
+  opacity: 0;
+  z-index: 50;
+  background: var(--gold);
+  color: #39000d;
+  padding: 13px 20px;
+  border-radius: 6px;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .3s;
+  pointer-events: none;
 }
 
-.footer-description {
-    max-width: 550px;
-    margin: 20px auto;
-    color: rgba(255,255,255,.7);
-    line-height: 1.9;
-    font-size: 13px;
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+@media (max-width: 850px) {
+  .hero { grid-template-columns: 1fr; padding-top: 120px; }
+  .hero-copy { text-align: center; margin: auto; }
+  .hero-copy > p { margin: auto; }
+  .hero-scene { min-height: 460px; }
+  #heroTreeCanvas { height: 480px; }
+  .hero-countdown { display: flex; flex-direction: column; align-items: center; }
+  .santa-section { grid-template-columns: 1fr; gap: 35px; }
+  .santa-copy { text-align: center; }
+  .santa-copy p { margin: auto; }
 }
 
-.footer-links {
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 25px;
-    margin: 30px 0;
+@media (max-width: 600px) {
+  .header { height: 65px; }
+  .menu-button { display: block; }
+  .header nav {
+    display: none;
+    position: absolute;
+    top: 65px;
+    left: 0;
+    width: 100%;
+    padding: 20px;
+    background: #520012;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .header nav.open { display: flex; }
+  .hero { padding-left: 5%; padding-right: 5%; }
+  .hero h1 { letter-spacing: -1px; }
+  .countdown { gap: 5px; }
+  .countdown div { min-width: 62px; padding: 10px 4px; }
+  .countdown strong { font-size: 20px; }
+  .santa-section, .magic-section, .wishes-section { padding: 65px 5%; }
+  .tree-card { padding: 9px; }
+  .tree-stage { height: 430px; }
+  .wish-form { flex-direction: column; }
+  .wish-form button { padding: 15px; }
+}/* =================================
+   FULL SCREEN YOUTUBE BACKGROUND
+================================= */
+
+body {
+  background: transparent !important;
 }
 
-.footer-links a {
-    color: var(--cream);
-    font-size: 12px;
-    transition: var(--transition);
+.video-background {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -3;
+  background: #700016;
 }
 
-.footer-links a:hover {
-    color: var(--gold);
+#youtubePlayer,
+#youtubePlayer iframe {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100vw;
+  height: 56.25vw;
+  min-width: 177.78vh;
+  min-height: 100vh;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
 }
 
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.15);
-    padding-top: 25px;
-    color: rgba(255,255,255,.5);
-    font-size: 11px;
+.video-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: -2;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(65, 0, 15, .78),
+      rgba(110, 0, 24, .42),
+      rgba(45, 0, 12, .65)
+    );
 }
 
-/* 29. REVEAL ANIMATIONS */
-
-.reveal {
-    opacity: 0;
-    transform: translateY(45px);
-    transition: opacity .8s ease,
-                transform .8s ease;
+.video-controls {
+  position: fixed;
+  top: 95px;
+  left: 22px;
+  z-index: 100;
+  display: flex;
+  gap: 10px;
 }
 
-.reveal.active {
-    opacity: 1;
-    transform: translateY(0);
+.video-controls button {
+  width: 45px;
+  height: 45px;
+  border: 1px solid rgba(244, 210, 139, .7);
+  border-radius: 50%;
+  background: rgba(40, 0, 10, .75);
+  color: white;
+  font-size: 19px;
+  cursor: pointer;
+  backdrop-filter: blur(10px);
+  transition: .25s;
 }
 
-.reveal-left {
-    opacity: 0;
-    transform: translateX(-50px);
-    transition: .8s ease;
+.video-controls button:hover {
+  background: #f4d28b;
+  color: #45000e;
+  transform: scale(1.1);
 }
 
-.reveal-left.active {
-    opacity: 1;
-    transform: translateX(0);
+@media (max-width: 600px) {
+  .video-controls {
+    top: 78px;
+    left: 12px;
+  }
+
+  .video-controls button {
+    width: 40px;
+    height: 40px;
+  }
 }
-
-.reveal-right {
-    opacity: 0;
-    transform: translateX(50px);
-    transition: .8s ease;
-}
-
-.reveal-right.active {
-    opacity: 1;
-    transform: translateX(0);
-}
-
-/* 30. ANIMATION KEYFRAMES */
-
-@keyframes spin {
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-@keyframes loaderPulse {
-    50% {
-        transform: scale(1.06);
-        opacity: .7;
-    }
-}
-
-@keyframes floatingStar {
-    0%, 100% {
-        transform: translateY(0) rotate(0);
-        opacity: .5;
-    }
-
-    50% {
-        transform: translateY(-25px) rotate(180deg);
-        opacity: 1;
-    }
-}
-
-@keyframes treeMagic {
-    0%, 100% {
-        transform: scale(1);
-    }
-
-    50% {
-        transform: scale(1.1);
-        filter: drop-shadow(0 0 30px gold);
-    }
-}
-
-@keyframes treeLights {
-    from {
-        filter: drop-shadow(0 0 5px gold);
-    }
-
-    to {
-        filter: drop-shadow(0 0 25px gold);
-    }
-}
-
-@keyframes snowfall {
-    to {
-        transform: translateY(110vh) rotate(360deg);
-    }
-}
-
-@keyframes globeShake {
-    0%, 100% {
-        transform: rotate(0);
-    }
-
-    25% {
-        transform: rotate(-8deg);
-    }
-
-    75% {
-        transform: rotate(8deg);
-    }
-}
-
-/* 31. RESPONSIVE — TABLET */
-
-@media (max-width: 1000px) {
-
-    header {
-        padding: 0 4%;
-    }
-
-    nav {
-        gap: 15px;
-    }
-
-    nav a {
-        font-size: 10px;
-    }
-
-    .section {
-        padding: 85px 5%;
-    }
-
-    .cards-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gifts-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .clock-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-}
-
-/* 32. RESPONSIVE — MOBILE */
-
-@media (max-width: 700px) {
-
-    header {
-        height: 70px;
-        padding: 0 20px;
-    }
-
-    .logo {
-        font-size: 22px;
-    }
-
-    .menu-button {
-        display: block;
-    }
-
-    nav {
-        position: absolute;
-        top: 70px;
-        left: 0;
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        gap: 25px;
-        padding: 35px 20px;
-        background: rgba(91,14,32,.98);
-        transform: translateY(-150%);
-        opacity: 0;
-        visibility: hidden;
-        transition: .4s ease;
-    }
-
-    nav.active {
-        transform: translateY(0);
-        opacity: 1;
-        visibility: visible;
-    }
-
-    nav a {
-        font-size: 13px;
-    }
-
-    .hero {
-        min-height: 850px;
-        padding: 120px 20px 60px;
-    }
-
-    .hero h1 {
-        letter-spacing: -2px;
-    }
-
-    .hero-subtitle {
-        font-size: 10px;
-        letter-spacing: 4px;
-    }
-
-    .hero-description {
-        font-size: 13px;
-    }
-
-    .hero-buttons {
-        flex-direction: column;
-        align-items: center;
-    }
-
-    .btn {
-        width: 100%;
-        max-width: 280px;
-    }
-
-    .section {
-        padding: 75px 20px;
-    }
-
-    .section-heading {
-        margin-bottom: 40px;
-    }
-
-    .cards-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .clock-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .countdown {
-        gap: 10px;
-    }
-
-    .countdown-item {
-        width: calc(50% - 10px);
-        min-height: 110px;
-    }
-
-    .countdown-item span {
-        font-size: 32px;
-    }
-
-    .tree-stage {
-        min-height: 500px;
-        height: 500px;
-        border-radius: 20px;
-    }
-
-    .tree-label {
-        top: 25px;
-    }
-
-    .gallery-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 10px;
-    }
-
-    .gallery-item {
-        height: 170px;
-    }
-
-    .wish-box {
-        padding: 25px 15px;
-    }
-
-    .quiz-container {
-        padding: 25px 18px;
-    }
-
-    .gifts-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 12px;
-    }
-
-    .gift-card {
-        padding: 25px 10px;
-    }
-
-    .gift-icon {
-        font-size: 40px;
-    }
-
-    .footer-links {
-        gap: 15px;
-    }
-
-}
-
-/* 33. SMALL MOBILE */
-
-@media (max-width: 450px) {
-
-    .hero {
-        min-height: 750px;
-    }
-
-    .hero h1 {
-        font-size: 42px;
-    }
-
-    .hero-decoration {
-        opacity: .3;
-    }
-
-    .section-heading h2 {
-        font-size: 29px;
-    }
-
-    .countdown-item {
-        min-height: 100px;
-    }
-
-    .countdown-item span {
-        font-size: 27px;
-    }
-
-    .gallery-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .gallery-item {
-        height: 220px;
-    }
-
-    .tree-stage {
-        min-height: 430px;
-        height: 430px;
-    }
-
-    .globe-wrapper {
-        width: 220px;
-        height: 220px;
-    }
-
-    .fullscreen-button {
-        right: 12px;
-        bottom: 15px;
-    }
-
-}
-
-/* 34. ACCESSIBILITY */
-
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-    outline: 3px solid var(--gold);
-    outline-offset: 4px;
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    *,
-    *::before,
-    *::after {
-        animation-duration: .01ms !important;
-        animation-iteration-count: 1 !important;
-        scroll-behavior: auto !important;
-        transition-duration: .01ms !important;
-    }
-
-}
-
-/* =====================================================
-   END OF N.YEAR 2027 PREMIUM CSS
-===================================================== */
